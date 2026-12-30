@@ -38,6 +38,19 @@ public class UnPrivacyWatermark extends BaseHook {
 
     @Override
     public void init() {
+        // OS4：隐私水印绘制整体迁到 MiuiExtraPhoto（drawWatermark 签名与旧 Helper 一致）。
+        // 类不存在时回落到相册侧旧路径，因此同一份产物在 OS3/OS4 都能用。
+        Class<?> os4WatermarkUtils = findClassIfExists("com.miui.extraphoto.docphoto.PrivacyWatermarkUtils");
+        if (os4WatermarkUtils != null) {
+            findAndHookMethod(os4WatermarkUtils, "drawWatermark", Canvas.class, String.class, int.class, int.class, int.class, new IMethodHook() {
+                @Override
+                public void before(HookParam param) {
+                    drawWatermark((Canvas) param.getArgs()[0], (String) param.getArgs()[1], (int) param.getArgs()[2], (int) param.getArgs()[3], (int) param.getArgs()[4], true);
+                    param.setResult(null);
+                }
+            });
+            return;
+        }
         Class<?> oldPrivacyWatermarkActivity = findClassIfExists("com.miui.gallery.editor.photo.app.PrivacyWatermarkActivity");
         if (oldPrivacyWatermarkActivity != null) {
             findAndHookMethod("com.miui.gallery.editor.photo.app.PrivacyWatermarkActivity", "setWordMaxLength", int.class, new IMethodHook() {
@@ -91,7 +104,12 @@ public class UnPrivacyWatermark extends BaseHook {
         }
         float min = Math.min(mWidth, mHeight) * 0.02037037f;
         float f2 = 7.0f * min;
-        Paint initialPaint = (Paint) callStaticMethod(findClass(is ? "com.miui.gallery.editor.photo.app.privacy.PrivacyWatermarkHelper" : "com.miui.gallery.privacywatermark.PrivacyWatermarkHelper"), "getInitialPaint");
+        // OS4 把 getInitialPaint 迁到 PrivacyWatermarkUtils，取不到再走旧 Helper，避免硬 findClass 抛断
+        Class<?> initialPaintProvider = findClassIfExists("com.miui.extraphoto.docphoto.PrivacyWatermarkUtils");
+        if (initialPaintProvider == null) {
+            initialPaintProvider = findClass(is ? "com.miui.gallery.editor.photo.app.privacy.PrivacyWatermarkHelper" : "com.miui.gallery.privacywatermark.PrivacyWatermarkHelper");
+        }
+        Paint initialPaint = (Paint) callStaticMethod(initialPaintProvider, "getInitialPaint");
         Rect rect = new Rect();
         initialPaint.setTextSize(min);
         initialPaint.getTextBounds(text, 0, text.length(), rect);
