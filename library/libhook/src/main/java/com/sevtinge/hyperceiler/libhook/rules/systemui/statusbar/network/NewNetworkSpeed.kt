@@ -87,7 +87,7 @@ object NewNetworkSpeed : BaseHook() {
     }
     //  慢速水平
     private val lowLevel by lazy {
-        PrefsBridge.getInt("system_ui_statusbar_network_speed_hide_slow", 1) * 1024
+        PrefsBridge.getInt("system_ui_statusbar_network_speed_hide_slow", 64).coerceIn(1, 2048) * 1024L
     }
     private val options = NetworkSpeedOptions()
 
