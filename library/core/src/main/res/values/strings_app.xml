@@ -1699,4 +1699,24 @@
     <string name="system_framework_wallpaper_dim_follow_dark_desc">深色模式开着时自动写入上面这个调暗强度，切回浅色自动撤销；开启后请重启一次「系统界面」（或重启手机）生效。</string>
     <string name="system_ui_splash_background_dimming">启动遮罩夜间调暗</string>
     <string name="system_ui_splash_background_dimming_desc">夜间启动应用时，把纯白/浅灰的启动遮罩压到 #181818 附近；品牌色和带图案的启动图保持不变，下次冷启动生效。</string>
+    <string name="nfc">NFC 服务</string>
+    <string name="system_ui_statusbar_island_media_card_title">媒体卡片</string>
+    <string name="system_ui_statusbar_music_click_clock_desc">单击焦点歌词事件变更为显示状态栏时钟，反之隐藏</string>
+    <string name="system_ui_statusbar_music_click_clock_title">点按显示时钟</string>
+    <string name="system_ui_statusbar_music_cusiom_notific_title">通知栏显示设置</string>
+    <string name="system_ui_statusbar_music_cusiom_statusbar_title">状态栏显示设置</string>
+    <string name="system_ui_statusbar_music_dependency">下载 SuperLyric</string>
+    <string name="system_ui_statusbar_music_hide_aod_title">不在息屏下显示焦点通知</string>
+    <string name="system_ui_statusbar_music_hide_clock_desc">显示焦点歌词时隐藏状态栏时钟，并调整下拉通知中心的动画</string>
+    <string name="system_ui_statusbar_music_hide_clock_title">隐藏状态栏时钟</string>
+    <string name="system_ui_statusbar_music_scroll_delay_title">歌词滚动延迟</string>
+    <string name="system_ui_statusbar_music_show_aod_mode_title">使用自定义焦点息屏布局</string>
+    <string name="system_ui_statusbar_music_show_app_desc">开启后需要额外勾选音乐 App 作用域</string>
+    <string name="system_ui_statusbar_music_show_app_title">通知注册在 App 上</string>
+    <string name="system_ui_statusbar_music_show_notific_title">显示通知歌词</string>
+    <string name="system_ui_statusbar_music_speed_title">歌词滚动速率</string>
+    <string name="system_ui_statusbar_music_tip">使用前注意事项：\n- 开启此功能后，请勾选并重启系统界面作用域\n- 此功能需要搭配 \"SuperLyric\" 模块使用</string>
+    <string name="system_ui_statusbar_music_title">焦点歌词</string>
+    <string name="system_ui_statusbar_music_width_desc">让滚动歌词尽可能滚动完整</string>
+    <string name="system_ui_statusbar_music_width_title">歌词末尾垫宽</string>
 </resources>

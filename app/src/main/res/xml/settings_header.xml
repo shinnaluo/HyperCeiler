@@ -108,6 +108,13 @@
         android:title="@string/system_settings" />
 
     <header
+        android:fragment="com.sevtinge.hyperceiler.hooker.NfcFragment"
+        android:icon="@drawable/ic_default"
+        android:id="@+id/nfc"
+        android:summary="com.android.nfc"
+        android:title="@string/nfc" />
+
+    <header
         android:icon="@drawable/ic_default"
         android:id="@+id/various_theme"
         android:summary="com.android.thememanager"
