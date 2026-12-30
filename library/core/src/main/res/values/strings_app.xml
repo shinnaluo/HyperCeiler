@@ -373,6 +373,8 @@
     <string name="system_framework_allow_all_dark_mode">允许所有 APP 使用深色模式</string>
     <string name="system_framework_background_blur_supported">强制启用高级材质</string>
     <string name="system_framework_background_blur_supported_more">开启此功能后请在系统设置中控制高级材质开关，可能需要重启两次系统</string>
+    <string name="system_framework_stay_awake_on_plugged">充电时保持屏幕常亮</string>
+    <string name="system_framework_stay_awake_on_plugged_more">充电期间禁止熄屏，拔电后恢复正常；OLED 长期常亮存在烧屏风险，仅供调试使用</string>
     <string name="system_framework_allow_manage_all_notifications">允许管理所有通知</string>
     <string name="system_framework_quick_screenshot">秒截图</string>
     <string name="system_framework_quick_screenshot_desc">禁用截图延迟</string>

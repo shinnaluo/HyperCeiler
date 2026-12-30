@@ -35,6 +35,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.AllDarkMod
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.BackgroundBlur;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.DisplayCutout;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.EnhanceRecentsVisibility;
+import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.StayAwakeOnPlugged;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.ThemeProvider;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.display.UseAOSPScreenShot;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.freeform.DisableFreeformBlackList;
@@ -138,6 +139,7 @@ public class SystemFrameworkB extends BaseLoad {
         initHook(new AllDarkMode(), PrefsBridge.getBoolean("system_framework_allow_all_dark_mode"));
         initHook(new ThemeProvider(), PrefsBridge.getBoolean("system_framework_allow_third_theme"));
         initHook(DisplayCutout.INSTANCE, PrefsBridge.getBoolean("system_ui_display_hide_cutout_enable"));
+        initHook(new StayAwakeOnPlugged(), PrefsBridge.getBoolean("system_framework_stay_awake_on_plugged"));
 
         // 其它-显示与通知
         initHook(new ScreenRotation(), PrefsBridge.getBoolean("system_framework_screen_all_rotations"));
