@@ -1414,7 +1414,7 @@
     <string name="home_animation_recents_category">最近任务与手势动画</string>
     <string name="home_animation_recents_enable">启用自定义时长</string>
     <string name="home_animation_recents_enable_desc">覆盖最近任务、上滑手势等桌面动画时长</string>
-    <string name="home_animation_open_rate_desc">30%–200%；低于 100% 加快动画，高于 100% 放慢动画</string>
+    <string name="home_animation_open_rate_desc" formatted="false">30%–200%；低于 100% 加快动画，高于 100% 放慢动画</string>
     <string name="home_animation_open_rate">时长倍率</string>
     <string name="home_dock_unlock_style">Dock 栏解锁入场动画</string>
     <string name="home_dock_unlock_style_daybreak">上浮轻落</string>
@@ -2227,4 +2227,21 @@
     <string name="home_layout_widget_scale_desc">@string/home_layout_independent_scale_desc</string>
     <string name="miui_package_installer_disable_developer_verification">Disable unverified app reminder</string>
     <string name="miui_package_installer_disable_developer_verification_desc">Skip the \"Unverified app\" second confirmation dialog and hint shown when installing apps from unverified developers</string>
+    <string name="security_center_disable_ads">停用手机管家广告</string>
+    <string name="security_center_disable_ads_desc">跳过广告卡片和国际版广告 SDK 加载</string>
+    <string name="security_center_disable_telemetry">停用手机管家使用统计</string>
+    <string name="security_center_disable_telemetry_desc">跳过使用事件采集与统计上报</string>
+    <string name="security_center_skip_home_scan">跳过首页自动体检</string>
+    <string name="security_center_skip_home_scan_desc">保持 100 分，打开首页时不启动体检；需开启锁定 100 分</string>
+    <string name="various_system_ad_calls">系统应用广告调用</string>
+    <string name="various_disable_system_ads">阻止系统应用加载广告</string>
+    <string name="various_disable_system_ads_desc">支持国际版文件管理、下载管理、GetApps 推荐、安装器、主题和小米视频。需将这些应用加入模块作用域并重启应用。</string>
+    <string name="various_disable_system_telemetry">阻止系统应用统计事件</string>
+    <string name="various_disable_system_telemetry_desc">在上述应用及天气中，阻止 OneTrack 统计和广告上报进入任务队列。</string>
+    <string name="system_settings_hide_system_apps_updater">隐藏系统升级器</string>
+    <string name="system_settings_hide_camera_mr">隐藏大师变焦环</string>
+    <string name="system_settings_hide_home_entry_desc">仅隐藏系统设置首页入口，保留功能本身。重启设置应用后生效。</string>
+    <string name="system_ui_status_bar_hide_garmin_icon">隐藏 Garmin 通知图标</string>
+    <string name="system_ui_status_bar_hide_lsposed_icon">隐藏 LSPosed 状态图标</string>
+    <string name="system_ui_status_bar_hide_persistent_icon_desc">适用于 Android 17 状态栏，保留通知和后台服务。重启系统界面后生效。</string>
 </resources>
