@@ -31,6 +31,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 
+import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;
 import com.sevtinge.hyperceiler.libhook.utils.pkg.CheckModifyUtils;
@@ -41,17 +42,27 @@ public class HomeFragment extends DashboardFragment {
     LayoutPreference mHeader;
     LayoutPreference mHeaderHomeIsRust;
     LayoutPreference mHeaderHomeIsRustNoSupport;
+    LayoutPreference mFrameworkReview;
+    private static final String PREF_KEY_ALLOW_HOOK = "prefs_key_framework_api_allow_hook";
+    private static final String PREF_KEY_REASON = "prefs_key_framework_check_reason";
+    private static final String PREF_KEY_NAME = "prefs_key_framework_check_name";
+    private static final String PREF_KEY_VERSION = "prefs_key_framework_check_version";
     private static final String PREF_KEY_VERSION_CODE = "prefs_key_framework_check_version_code";
     private static final String PREF_KEY_API_VERSION = "prefs_key_framework_check_api_version";
     private SharedPreferences mFrameworkPrefs;
     private boolean mHomeIsRuntime;
     private final SharedPreferences.OnSharedPreferenceChangeListener mFrameworkListener =
         (prefs, key) -> {
-            if (key == null || PREF_KEY_VERSION_CODE.equals(key) || PREF_KEY_API_VERSION.equals(key)) {
+            if (key == null || PREF_KEY_VERSION_CODE.equals(key) || PREF_KEY_API_VERSION.equals(key)
+                || PREF_KEY_ALLOW_HOOK.equals(key) || PREF_KEY_REASON.equals(key)
+                || PREF_KEY_NAME.equals(key) || PREF_KEY_VERSION.equals(key)) {
                 Activity activity = getActivity();
                 if (activity == null) return;
                 activity.runOnUiThread(() -> {
-                    if (isResumed()) updateRuntimeSupportWarning();
+                    if (isResumed()) {
+                        updateRuntimeSupportWarning();
+                        updateFrameworkReviewWarning();
+                    }
                 });
             }
         };
@@ -96,6 +107,13 @@ public class HomeFragment extends DashboardFragment {
         mHeader = findPreference("prefs_key_home_unsupported");
         mHeaderHomeIsRust = findPreference("prefs_key_home_is_rust");
         mHeaderHomeIsRustNoSupport = findPreference("prefs_key_home_is_rust_no_support");
+        mFrameworkReview = findPreference("prefs_key_home_framework_review");
+        if (mFrameworkReview != null) {
+            mFrameworkReview.setOnPreferenceClickListener(preference -> {
+                markFrameworkReviewed();
+                return true;
+            });
+        }
 
         boolean check = CheckModifyUtils.INSTANCE.getCheckResult(getContext(), "com.miui.home");
         boolean isDebugMode = getSharedPreferences().getBoolean("prefs_key_development_debug_mode", false);
@@ -104,6 +122,7 @@ public class HomeFragment extends DashboardFragment {
         mHeader.setVisible(check && !isDebugMode);
         if (mHeaderHomeIsRust != null) mHeaderHomeIsRust.setVisible(mHomeIsRuntime);
         updateRuntimeSupportWarning();
+        updateFrameworkReviewWarning();
         if (findPreference("prefs_key_home_os4_unadapted_tip") != null) {
             findPreference("prefs_key_home_os4_unadapted_tip").setVisible(isHyperOSVersion(4f));
         }
@@ -124,12 +143,56 @@ public class HomeFragment extends DashboardFragment {
         mHeaderHomeIsRustNoSupport.setVisible(shouldWarnRuntimeUnsupported(mHomeIsRuntime, api, code));
     }
 
+    // The hook gate already re-allows loading when the running framework differs from the
+    // one that was blocked, but the app never showed that decision. Surface it here so a
+    // blocked (or silently re-allowed) framework can be reviewed and released in one tap.
+    static boolean shouldShowReviewCard(boolean allowHook, String reason) {
+        if (allowHook) return false;
+        if (reason == null || reason.isEmpty()) return false;
+        return !"COMPATIBLE".equals(reason) && !"PENDING".equals(reason);
+    }
+
+    private void updateFrameworkReviewWarning() {
+        if (mFrameworkReview == null) return;
+        SharedPreferences prefs = getSharedPreferences();
+        boolean show = prefs != null && shouldShowReviewCard(
+            prefs.getBoolean(PREF_KEY_ALLOW_HOOK, true), prefs.getString(PREF_KEY_REASON, null));
+        mFrameworkReview.setVisible(show);
+        if (!show) return;
+        String name = prefs.getString(PREF_KEY_NAME, "");
+        String version = prefs.getString(PREF_KEY_VERSION, "");
+        long code = prefs.getLong(PREF_KEY_VERSION_CODE, -1);
+        StringBuilder identity = new StringBuilder();
+        if (name != null && !name.isEmpty()) identity.append(name);
+        if (version != null && !version.isEmpty()) {
+            if (identity.length() > 0) identity.append(' ');
+            identity.append(version);
+        }
+        if (code >= 0) {
+            if (identity.length() > 0) identity.append(' ');
+            identity.append('(').append(code).append(')');
+        }
+        if (identity.length() == 0) identity.append("当前框架");
+        mFrameworkReview.setTitle(getString(R.string.home_framework_review_pending, identity.toString()));
+    }
+
+    private void markFrameworkReviewed() {
+        SharedPreferences prefs = getSharedPreferences();
+        PrefsBridge.putFrameworkStatusByApp(true, "COMPATIBLE",
+            prefs == null ? null : prefs.getString(PREF_KEY_NAME, null),
+            prefs == null ? null : prefs.getString(PREF_KEY_VERSION, null),
+            prefs == null ? -1L : prefs.getLong(PREF_KEY_VERSION_CODE, -1L),
+            prefs == null ? -1 : prefs.getInt(PREF_KEY_API_VERSION, -1), null);
+        updateFrameworkReviewWarning();
+    }
+
     @Override
     public void onResume() {
         super.onResume();
         mFrameworkPrefs = getSharedPreferences();
         if (mFrameworkPrefs != null) mFrameworkPrefs.registerOnSharedPreferenceChangeListener(mFrameworkListener);
         updateRuntimeSupportWarning();
+        updateFrameworkReviewWarning();
     }
 
     @Override

@@ -107,6 +107,7 @@
     <string name="quicksearchbox_use_default_browser">使用默认浏览器搜索</string>
     <string name="quicksearchbox_use_default_browser_desc">解除网页搜索、AI 搜索与全网搜索对小米浏览器的依赖，并改用默认浏览器打开搜索链接</string>
     <string name="home_os4_unadapted_tips">置灰的功能均为当前未适配的功能，将在后续适配后开放。</string>
+    <string name="home_framework_review_pending">原生增强已暂停：框架校验未通过（%1$s），自检无误请点此放行并标记已复核</string>
     <string name="home_restart_launcher">重启桌面</string>
     <string name="home_restart_zygote">重启 Zygote</string>
     <string name="home_restart_zygote_confirm">确定立即重启 Android 运行时吗？应用会关闭，手机将暂时回到锁屏。</string>

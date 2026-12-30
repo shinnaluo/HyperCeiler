@@ -45,6 +45,13 @@
         android:title="@string/home_os4_unadapted_tips"
         app:isPreferenceVisible="false" />
 
+    <com.sevtinge.hyperceiler.prefs.LayoutPreference
+        android:key="prefs_key_home_framework_review"
+        android:layout="@layout/headtip_tip"
+        android:persistent="false"
+        android:title="@string/home_framework_review_pending"
+        app:isPreferenceVisible="false" />
+
     <PreferenceCategory>
         <Preference
             android:key="prefs_key_home_diagnostics"
