@@ -106,25 +106,9 @@
     </PreferenceCategory>-->
 
     <PreferenceCategory android:title="@string/system_settings_display_and_lockscreen_title">
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_allow_never_lock_screen"
-            android:title="@string/system_settings_allow_never_lock_screen" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_ai_image_unlock_sr"
-            android:title="@string/system_settings_ai_image_unlock_sr" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_ai_image_unlock_ai"
-            android:title="@string/system_settings_ai_image_unlock_ai" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_ai_image_unlock_memc"
-            android:title="@string/system_settings_ai_image_unlock_memc" />
 
     </PreferenceCategory>
 
@@ -167,23 +151,8 @@
             app:entries="@array/usb_mode_choose"
             app:entryValues="@array/usb_mode_choose_value" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_apps_freezer"
-            android:summary="@string/system_settings_apps_freezer_more"
-            android:title="@string/system_settings_apps_freezer" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_develop_max_fps"
-            android:summary="@string/system_settings_develop_speed_mode_desc"
-            android:title="@string/system_settings_develop_max_fps" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_develop_speed_mode"
-            android:summary="@string/system_settings_develop_speed_mode_desc"
-            android:title="@string/system_settings_develop_speed_mode" />
 
         <SeekBarPreferenceCompat
             app:defaultValue="100"

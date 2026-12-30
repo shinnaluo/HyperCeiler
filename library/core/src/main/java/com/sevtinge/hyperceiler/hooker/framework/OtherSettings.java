@@ -41,7 +41,6 @@ public class OtherSettings extends DashboardFragment {
     Preference mCleanProcessTextApps;
     Preference mAutoStart;
     Preference mClipboardWhitelistApps;
-    SwitchPreference mVerifyDisable;
     RecommendPreference mRecommend;
     Handler handler;
 
@@ -57,7 +56,6 @@ public class OtherSettings extends DashboardFragment {
         mCleanProcessTextApps = findPreference("prefs_key_system_framework_clean_process_text_apps");
         mAutoStart = findPreference("prefs_key_system_framework_auto_start_apps");
         mClipboardWhitelistApps = findPreference("prefs_key_system_framework_clipboard_whitelist_apps");
-        mVerifyDisable = findPreference("prefs_key_system_framework_disable_verify_can_ve_disabled");
 
         mAutoStart.setOnPreferenceClickListener(preference -> {
             Intent intent = new Intent(getActivity(), SubPickerActivity.class);

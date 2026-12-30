@@ -63,27 +63,17 @@ import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanProces
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.CleanShareMenu;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.ClipboardWhitelist;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DeleteOnPostNotification;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableGestureMonitor;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisablePrestartFramework;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableMiuiLite;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableMiuiWatermark;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisablePinVerifyPer72h;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableRemoveFingerprintSensorConfig;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableThermal;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.DisableVerifyCanBeDisabled;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.EffectBinderProxy;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.GMSDozeFixFramework;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.HookEntry;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.LinkTurboToast;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.NativeFilePicker;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.NoAccessDeviceLogsRequest;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.PstedClipboard;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.QuickScreenshot;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.ScreenRotation;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.SpeedInstall;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.SystemLockApp;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.ThermalBrightness;
-import com.sevtinge.hyperceiler.libhook.rules.systemframework.others.UseAndroidPackageInstaller;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.volume.VolumeDefaultStream;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.volume.VolumeDisableSafe;
 import com.sevtinge.hyperceiler.libhook.rules.systemframework.volume.VolumeFirstPress;
@@ -164,15 +154,6 @@ public class SystemFrameworkB extends BaseLoad {
         initHook(new AllowManageAllNotifications(), PrefsBridge.getBoolean("system_framework_allow_manage_all_notifications"));
 
         // 其它-底层
-        initHook(new DisableMiuiWatermark(), PrefsBridge.getBoolean("system_framework_disable_miui_watermark"));
-        initHook(new SpeedInstall(), PrefsBridge.getBoolean("system_framework_other_speed_install"));
-        initHook(new UseAndroidPackageInstaller(), PrefsBridge.getBoolean("system_framework_use_android_package_installer"));
-        initHook(DisableGestureMonitor.INSTANCE, PrefsBridge.getBoolean("system_framework_other_disable_gesture_monitor"));
-        initHook(DisableThermal.INSTANCE, PrefsBridge.getBoolean("system_framework_other_disable_thermal"));
-        initHook(new HookEntry(), PrefsBridge.getBoolean("system_framework_hook_entry"));
-        initHook(new DisableVerifyCanBeDisabled(), PrefsBridge.getBoolean("system_framework_disable_verify_can_ve_disabled"));
-        initHook(new DisableMiuiLite(), PrefsBridge.getBoolean("system_framework_disablt_miuilite_check"));
-        initHook(new PstedClipboard(), PrefsBridge.getBoolean("system_framework_posted_clipboard"));
         initHook(new MiuiImeUnlockSystem(), InputMethodConfig.shouldHookMiuiImeListInSystem());
         initHook(new MiAospImeSystem(), InputMethodConfig.shouldHookAospImeInSystem());
         initHook(new ClipboardWhitelist(), PrefsBridge.getBoolean("system_framework_clipboard_whitelist"));
@@ -182,7 +163,6 @@ public class SystemFrameworkB extends BaseLoad {
         initHook(new BypassWakePathChecker(), PrefsBridge.getBoolean("system_framework_bypass_wake_path_checker"));
         initHook(new BypassForceDownloadui(), PrefsBridge.getBoolean("system_framework_bypass_force_downloadui"));
         initHook(GMSDozeFixFramework.INSTANCE, PrefsBridge.getBoolean("powerkeeper_gms_doze_fix"));
-        initHook(new NativeFilePicker(), PrefsBridge.getBoolean("system_framework_native_file_picker"));
         initHook(new DisablePrestartFramework(), PrefsBridge.getBoolean("home_other_disable_prestart"));
 
         // 清理菜单

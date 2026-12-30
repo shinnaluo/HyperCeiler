@@ -26,9 +26,7 @@ import com.sevtinge.hyperceiler.libhook.base.BaseLoad;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.AddGoogleListHeader;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.AllowManageAllNotifications;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.AntiQues;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.AppsFreezerEnable;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.ControlCenterStyle;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.EnableSpeedMode;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.HyperCeilerSettings;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.HideHomeEntries;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.InternationalBuild;
@@ -43,16 +41,10 @@ import com.sevtinge.hyperceiler.libhook.rules.systemsettings.QuickManageOverlayP
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.QuickManagerAccessibilityPermission;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.RunningServices;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.ShowAutoUIMode;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UnlockMaxFps;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UnlockNeverSleepScreen;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UnlockNeverSleepScreenOS4;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UnlockTaplusForSettings;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UnlockXiaomiHyperAIEntranceKt;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.UsbModeChoose;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.ViewWifiPasswordHook;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.aiimage.UnlockAi;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.aiimage.UnlockMemc;
-import com.sevtinge.hyperceiler.libhook.rules.systemsettings.aiimage.UnlockSuperResolution;
 
 @HookBase(targetPackage = "com.android.settings", minSdk = 36)
 public class SystemSettingsB extends BaseLoad {
@@ -81,12 +73,6 @@ public class SystemSettingsB extends BaseLoad {
         initHook(UnlockTaplusForSettings.INSTANCE, PrefsBridge.getBoolean("content_extension_unlock_taplus"));
 
         // 显示与息屏
-        initHook(com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion(4f)
-            ? new UnlockNeverSleepScreenOS4() : new UnlockNeverSleepScreen(),
-            PrefsBridge.getBoolean("system_settings_allow_never_lock_screen"));
-        initHook(new UnlockSuperResolution(), PrefsBridge.getBoolean("system_settings_ai_image_unlock_sr"));
-        initHook(new UnlockAi(), PrefsBridge.getBoolean("system_settings_ai_image_unlock_ai"));
-        initHook(new UnlockMemc(), PrefsBridge.getBoolean("system_settings_ai_image_unlock_memc"));
 
         // 权限
         initHook(new MoreNotificationSettings(), PrefsBridge.getBoolean("system_settings_more_notification_settings"));
@@ -96,9 +82,6 @@ public class SystemSettingsB extends BaseLoad {
         // 开发者选项
         initHook(new UsbModeChoose(), PrefsBridge.getStringAsInt("system_settings_usb_mode_choose", 0) != 0
             || PrefsBridge.getBoolean("system_settings_usb_mode"));
-        initHook(new AppsFreezerEnable(), PrefsBridge.getBoolean("system_settings_apps_freezer"));
-        initHook(UnlockMaxFps.INSTANCE, PrefsBridge.getBoolean("system_settings_develop_max_fps"));
-        initHook(new EnableSpeedMode(), PrefsBridge.getBoolean("system_settings_develop_speed_mode"));
 
         // Others
         initHook(new AntiQues(), PrefsBridge.getBoolean("system_settings_anti_ques"));
