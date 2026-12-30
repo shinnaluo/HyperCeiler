@@ -11,6 +11,7 @@
 #include "home_recent_cards_runtime.h"
 #include "home_native_context.h"
 #include "home_native_window_observer.h"
+#include "wallpaper_reconnect.h"
 #include <dlfcn.h>
 #include <jni.h>
 #include <sys/system_properties.h>
@@ -348,6 +349,14 @@ void on_library_loaded(const char *name, void *) {
     }
     if (launcher && (dart_library || launcher_library)) notify_home_layout_library_loaded();
     if (launcher && launcher_library) notify_home_back_launcher_loaded();
+#ifdef HYPERCEILER_WALLPAPER_RECONNECT
+    // Self-heal the Rust wallpaper client (mi_wallpaper_manager) that lives in
+    // libapp_launcher.so: the binder can drop without any Java-visible seam, and
+    // the launcher then keeps a black wallpaper until it restarts.
+    if (launcher && launcher_library) {
+        wallpaper_reconnect::Start(g_hook_function, g_unhook_function);
+    }
+#endif
     if (launcher) start_home_layout_hooks("library", g_hook_function, g_unhook_function);
     if (launcher && dart_library) home_layout_engine::HomeLayoutEngineOnLibraryLoaded(name);
     if (launcher) {

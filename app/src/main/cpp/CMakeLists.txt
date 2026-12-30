@@ -109,6 +109,17 @@ if(HYPERCEILER_DOCK_NATIVE_MOTION)
     target_compile_definitions(HyperCeilerNative PRIVATE HYPERCEILER_DOCK_NATIVE_MOTION=1)
 endif()
 
+# HyperOS 4 moved the desktop wallpaper client into the launcher's Rust module
+# (mi_wallpaper_manager inside libapp_launcher.so). Nothing above the native
+# boundary can see a dropped binder, so the self-healing retry has to be an
+# inline hook there. Resolution is symbol-free and fail-closed.
+option(HYPERCEILER_WALLPAPER_RECONNECT "Self-heal the OS4 launcher wallpaper binder" ON)
+if(HYPERCEILER_WALLPAPER_RECONNECT)
+    target_sources(HyperCeilerNative PRIVATE
+        targets/home/wallpaper_reconnect.cpp)
+    target_compile_definitions(HyperCeilerNative PRIVATE HYPERCEILER_WALLPAPER_RECONNECT=1)
+endif()
+
 target_include_directories(HyperCeilerNative PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_compile_features(HyperCeilerNative PRIVATE cxx_std_20)
