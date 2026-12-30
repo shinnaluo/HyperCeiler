@@ -219,6 +219,10 @@ object MediaViewLayout : BaseHook() {
 
     private fun initButtonSize() {
         if (ncButtonSize == 140 && ncButtonSizeCustom == 140) return
+        if (isMoreHyperOSVersion(4f)) {
+            MediaButtonSizeOS4(ncButtonSize, ncButtonSizeCustom).init()
+            return
+        }
 
         val drawableUtils = findClassIfExists("com.miui.utils.DrawableUtils") ?: return
         val targetClass = miuiMediaViewControllerImpl ?: return

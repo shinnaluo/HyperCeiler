@@ -152,6 +152,10 @@ public class SystemUIB extends BaseLoad {
         if (isHyperOSVersion(4f)) {
             initHook(new NavigationCustom(), PrefsBridge.getBoolean("system_ui_navigation_custom"));
         }
+        if (isHyperOSVersion(4f) && android.os.Build.VERSION.SDK_INT == 37
+            && PrefsBridge.getBoolean("system_ui_disable_volume")) {
+            initHook(new com.sevtinge.hyperceiler.libhook.rules.systemui.NativeVolumeDialogOS4());
+        }
         // PluginHelper
         initHook(NewPluginHelperKt.INSTANCE);
         // Actions

@@ -12,7 +12,6 @@ extern "C" void hc_home_diagnostic_sample();
 #include "home_folder_preview_return_state.h"
 #include "home_animation_feature_resolver.h"
 #include "home_widget_feature_resolver.h"
-#include "home_desktop_title_feature.h"
 #include "home_title_feature_resolver.h"
 #include "home_custom_title_feature.h"
 #include "home_grid_feature_resolver.h"
@@ -385,8 +384,6 @@ uint32_t hc_desktop_title_sp = 12;
 double hc_shared_drawer_title_baseline = 12.0;
 double hc_desktop_title_baseline = 12.0; // Native scalar only, written by the Dart UI builder.
 void hc_desktop_title_height_entry();
-void hc_desktop_title_saved_height_entry();
-int64_t hc_desktop_style_frame=0;
 void *hc_desktop_title_height_original = nullptr;
 uintptr_t hc_desktop_title_height_continue = 0;
 uint32_t hc_title_hide_new_install = 0;
@@ -407,8 +404,6 @@ void hc_layout_capsule_entry();
 void hc_layout_indicator_policy_entry();
 void hc_layout_indicator_edit_result_entry();
 void hc_layout_indicator_slide_only_entry();
-void hc_layout_caret_entry();
-void hc_layout_dot_opacity_entry();
 uintptr_t hc_layout_indicator_idle_caller = 0;
 uint32_t hc_layout_indicator_mode = 0;
 uint32_t hc_layout_indicator_builder_owned = 0;
@@ -483,9 +478,6 @@ void hc_layout_magic_entry();
 /* Called by both trampolines before they return, so the caller reads already-adjusted fields.
    `caller` is the Dart return address, recorded so the calibration can see which functions run. */
 void hc_layout_apply_now(uint64_t config, uintptr_t caller);
-/* Original-function trampolines for the OS4 visible indicator, read directly by the .S entries. */
-void *hc_layout_caret_original = nullptr;
-void *hc_layout_dot_opacity_original = nullptr;
 }
 
 namespace {
@@ -605,20 +597,10 @@ constexpr size_t kShareApkClickSlot = kFreeformShortcutSlot + 1;
 constexpr size_t kFreeformShortcutClickSlot = kShareApkClickSlot + 1;
 constexpr size_t kFolderClosedSizeSlot = kFreeformShortcutClickSlot + 1;
 constexpr size_t kSlotCount = kFolderClosedSizeSlot + 1;
-/* Slots that actually draw the OS4 caret/dots; appended after kSlotCount so existing slot numbers stay stable. */
-constexpr size_t kIndicatorCaretSlot = kSlotCount;
-constexpr size_t kIndicatorDotOpacitySlot = kSlotCount + 1;
-constexpr size_t kSlotTotal = kSlotCount + 2;
 using Slot = nhk::InlineSlot<kPatchWords>;
 using Words = nhk::SlotWords<kPatchWords>;
 /* The companion slot's payload, declared here because `Words` only exists from this line down. */
 Words hc_layout_dart_IndicatorDot_words{};
-uintptr_t hc_layout_caret_address = 0;
-nhk::CodeSource hc_layout_caret_source{};
-Words hc_layout_caret_words{};
-uintptr_t hc_layout_dot_opacity_address = 0;
-nhk::CodeSource hc_layout_dot_opacity_source{};
-Words hc_layout_dot_opacity_words{};
 
 using HookFunction = int (*)(void *, void *, void **);
 using UnhookFunction = int (*)(void *);
@@ -739,7 +721,7 @@ bool g_grid_autofit_bound = false, g_grid_autofit_checked = false;
 home_layout::GridAutofitSites g_grid_autofit_fields;
 void sync_folder_layout(const home_layout::Config &config) {
     __atomic_store_n(&hc_native_columns_request,
-        config.grid_enabled ? home_layout::pack_phone_columns(config.cell_x) : 0u,
+        config.grid_enabled ? (1u | (unsigned(std::clamp(config.cell_x, 1, 8)) << 8)) : 0u,
         __ATOMIC_RELEASE);
     __atomic_store_n(&hc_grid_autofit_requested,
         config.grid_enabled ? (1u | (unsigned(config.cell_y) << 8)) : 0u, __ATOMIC_RELEASE);
@@ -935,7 +917,7 @@ void *g_original_x = nullptr;
 void *g_original_y = nullptr;
 bool g_animation_hook_armed = false;
 bool g_magic_hook_armed = false;
-std::array<Slot, kSlotTotal> g_slots{};
+std::array<Slot, kSlotCount> g_slots{};
 home_layout::NativeColumns g_native_columns;
 uint64_t g_native_columns_prime_next = 0;
 std::atomic_bool g_native_columns_prime_attempted{false};
@@ -1553,7 +1535,6 @@ struct DartLibrary {
 
 std::optional<DartLibrary> g_dart;
 struct RuntimeFeatures {
-    std::optional<home_layout::features::desktop_title::ReturnedHeight> desktop_title;
     std::optional<home_layout::features::CapacityFeature> capacity;
     std::optional<home_layout::features::FolderClosedSize> closed_size;
     std::optional<home_layout::features::ReportFeature> report;
@@ -1686,12 +1667,10 @@ const char* diagnostic_feature(size_t slot) {
 
 bool g_runtime_features_scanned=false;
 home_layout::BindingRetry g_dart_discovery_retry,g_knob_bind_retry,g_aux_bind_retry,g_scale_bind_retry,g_capture_bind_retry;
-home_layout::BindingRetry g_indicator_visual_retry;
 void reset_binding_retries(){
     g_dart_discovery_retry.reset();
     g_knob_bind_retry.reset();g_aux_bind_retry.reset();
     g_scale_bind_retry.reset();g_capture_bind_retry.reset();
-    g_indicator_visual_retry.reset();
 }
 bool g_first_render_features_scanned=false;
 std::atomic_bool g_first_render_finished{false};
@@ -1851,10 +1830,6 @@ bool ensure_runtime_features() {
     // symbol/XZ lookup, Binder call or waiting on another worker. Delaying these
     // until the general bank is ready caches stock icon widgets and Dock offsets.
     if(g_first_render_discovery) {
-        if (g_title_desktop_sp.load(std::memory_order_acquire)!=12
-            || g_title_drawer_sp.load(std::memory_order_acquire)!=12) {
-            g_runtime_features.desktop_title=home_layout::features::desktop_title::resolve(*code);
-        }
         if(g_capacity_requested.load(std::memory_order_acquire))
             g_runtime_features.capacity=home_layout::features::capacity_feature(*code);
         if(g_knobs[6].requested.load(std::memory_order_relaxed)||g_knobs[7].requested.load(std::memory_order_relaxed)) {
@@ -1902,7 +1877,6 @@ bool ensure_runtime_features() {
         return true;
     }
     RuntimeFeatures found;
-    found.desktop_title=home_layout::features::desktop_title::resolve(*code);
     found.capacity=home_layout::features::capacity_feature(*code);
     found.drawer=home_layout::features::drawer::resolve(*code);
     found.report=home_layout::features::report_feature(*code);
@@ -2865,56 +2839,6 @@ void bind_indicator_dot_target() {
     hc_layout_indicator_build_dots=g_dart->load_base+va+feature.result+28;
 }
 
-/*
- * The indicator the OS4 launcher actually draws does not live in LauncherIndicatorState: the
- * caret is painted by `CaretIndicator.paint`, and the page-dot opacity comes from
- * `_DotsIndicator._calDotOpacity`. Bind both independently of the indicator_policy/slide
- * features and without touching existing slots; when an older launcher lacks the names, only
- * these two entries stay inert and the preference falls back to the original behavior.
- */
-void bind_indicator_visual_targets() {
-    if (hc_layout_caret_address != 0 && hc_layout_dot_opacity_address != 0) return;
-    struct VisualTarget {
-        const char *symbol;
-        uintptr_t &address;
-        nhk::CodeSource &source;
-        Words &words;
-        const char *label;
-        bool *reported;
-    };
-    static bool reported_caret = false;
-    static bool reported_dot = false;
-    VisualTarget targets[] = {
-        {"CaretIndicator.paint", hc_layout_caret_address, hc_layout_caret_source,
-            hc_layout_caret_words, "手势提示箭头", &reported_caret},
-        {"_DotsIndicator._calDotOpacity", hc_layout_dot_opacity_address,
-            hc_layout_dot_opacity_source, hc_layout_dot_opacity_words, "分页圆点透明度",
-            &reported_dot},
-    };
-    for (const VisualTarget &target : targets) {
-        if (target.address != 0) continue;
-        uint32_t va = 0, size = 0;
-        if (!home_layout_engine::HomeLayoutEngineFindSymbol(target.symbol, &va, &size)) {
-            if (!*target.reported) {
-                *target.reported = true;
-                __android_log_print(ANDROID_LOG_WARN, kTag,
-                    "layout indicator visual pending: %s symbol not indexed yet",
-                    target.label);
-            }
-            continue;
-        }
-        uintptr_t address = 0;
-        if (!bind_dart_target(va, address, target.source, target.words)) {
-            __android_log_print(ANDROID_LOG_WARN, kTag,
-                "layout indicator visual declined: %s va=%#x size=%u", target.label, va, size);
-            continue;
-        }
-        target.address = address;
-        __android_log_print(ANDROID_LOG_INFO, kTag,
-            "layout indicator visual bound: %s va=%#x size=%u", target.label, va, size);
-    }
-}
-
 home_layout::GridFieldOffsets g_grid_field{};
 void resolve_grid_fields(const char *symbol);
 
@@ -3832,7 +3756,6 @@ size_t bind_knobs() {
     // The page-dot companion is independent of the field-write experiments: it is a hook target, so
     // it binds and arms even when the field-write channel is off (the default).
     bind_indicator_dot_target();
-    bind_indicator_visual_targets();
     bind_folder_geometry();
     bind_drop_geometry();
     if (!g_field_writes_enabled.load(std::memory_order_relaxed)) {
@@ -4808,33 +4731,6 @@ bool bind_desktop_title() {
     if (!g_dart || (g_title_desktop_sp.load(std::memory_order_acquire) == 12
         && g_title_drawer_sp.load(std::memory_order_acquire) == 12)) return false;
     uint32_t va = 0, size = 0;
-    if (g_runtime_features.desktop_title) {
-        const auto& title = *g_runtime_features.desktop_title;
-        uintptr_t address=0, height=0;
-        nhk::CodeSource font_source{}, height_source{};
-        Words font_words{}, height_words{};
-        if (!bind_dart_target(title.font,address,font_source,font_words)
-            || !bind_dart_target(title.height,height,height_source,height_words)
-            || address>UINTPTR_MAX-sizeof(Words) || height>UINTPTR_MAX-sizeof(Words)
-            || g_slots[kDesktopTitleSlot].address || g_slots[kDesktopTitleHeightSlot].address) return false;
-        hc_desktop_font_field=title.font_field;
-        hc_desktop_widget_frame=title.widget_frame;
-        hc_desktop_font_frame=title.font_frame;
-        hc_desktop_config_field=title.config_field;
-        hc_desktop_config_flag=title.flag;
-        hc_desktop_height_frame=title.height_frame;
-        hc_desktop_style_frame=title.style_frame;
-        hc_desktop_title_continue=address+sizeof(Words);
-        hc_desktop_title_height_continue=height+sizeof(Words);
-        g_slots[kDesktopTitleSlot]={address,reinterpret_cast<void *>(hc_desktop_title_entry),
-            &hc_desktop_title_original,font_source,font_words};
-        g_slots[kDesktopTitleHeightSlot]={height,reinterpret_cast<void *>(hc_desktop_title_saved_height_entry),
-            &hc_desktop_title_height_original,height_source,height_words};
-        g_desktop_title_bound=true;
-        __android_log_print(ANDROID_LOG_INFO,kTag,"desktop title matched desktop=%d drawer=%d layout=returned-height",
-            g_title_desktop_sp.load(),g_title_drawer_sp.load());
-        return true;
-    }
     if (!home_layout_engine::HomeLayoutEngineFindSymbol("ShortcutIconWidget._buildTextWidget", &va, &size)) return false;
     // Both desktop and modern drawer use this builder. Only the drawer/search creates
     // customShortcutIconConfig (true at +0xb); preserve independent settings at that branch.
@@ -5797,30 +5693,6 @@ size_t arm_hooks(std::vector<size_t> &order) {
     if (hc_layout_dart_IndicatorDot_armed
         && std::find(order.begin(), order.end(), kIndicatorDotSlot) == order.end()) {
         order.push_back(kIndicatorDotSlot);
-    }
-    /* The two OS4 visible-indicator slots, independent of the old ones: no symbol, no hook, preference unchanged. */
-    if (hc_layout_caret_address != 0 && g_slots[kIndicatorCaretSlot].address == 0) {
-        g_slots[kIndicatorCaretSlot] = {hc_layout_caret_address,
-            reinterpret_cast<void *>(hc_layout_caret_entry), &hc_layout_caret_original,
-            hc_layout_caret_source, hc_layout_caret_words};
-        order.push_back(kIndicatorCaretSlot);
-        ++added;
-    }
-    if (g_slots[kIndicatorCaretSlot].address != 0
-        && std::find(order.begin(), order.end(), kIndicatorCaretSlot) == order.end()) {
-        order.push_back(kIndicatorCaretSlot);
-    }
-    if (hc_layout_dot_opacity_address != 0 && g_slots[kIndicatorDotOpacitySlot].address == 0) {
-        g_slots[kIndicatorDotOpacitySlot] = {hc_layout_dot_opacity_address,
-            reinterpret_cast<void *>(hc_layout_dot_opacity_entry),
-            &hc_layout_dot_opacity_original, hc_layout_dot_opacity_source,
-            hc_layout_dot_opacity_words};
-        order.push_back(kIndicatorDotOpacitySlot);
-        ++added;
-    }
-    if (g_slots[kIndicatorDotOpacitySlot].address != 0
-        && std::find(order.begin(), order.end(), kIndicatorDotOpacitySlot) == order.end()) {
-        order.push_back(kIndicatorDotOpacitySlot);
     }
     for (size_t i = 0; i < 5; ++i) {
         const size_t index = kFolderGeometrySlotBase + i;
@@ -6868,16 +6740,6 @@ void *worker(void *) {
             }
         }
         if ((any_knob || top_probe) && !all_bound()) bind_knobs();
-        /*
-         * The symbol index may not be ready inside the first-render window, where
-         * `bind_indicator_visual_targets` fails silently; rebind here on the retry schedule.
-         * Once bound, arm_hooks picks the two slots up automatically.
-         */
-        if ((g_knobs[6].requested.load(std::memory_order_relaxed)
-                || g_knobs[7].requested.load(std::memory_order_relaxed))
-            && (hc_layout_caret_address == 0 || hc_layout_dot_opacity_address == 0)
-            && g_indicator_visual_retry.due(monotonic_ms()))
-            bind_indicator_visual_targets();
         if (any_knob && g_field_writes_enabled.load(std::memory_order_relaxed)
             && !g_captures_armed && g_capture_bind_retry.due(monotonic_ms())) {
             if (arm_captures() != 0) {
@@ -8570,7 +8432,6 @@ void prime_home_layout_engine() {
 void bind_indicator_first_render() {
     if(!g_knobs[6].requested.load(std::memory_order_relaxed)
         &&!g_knobs[7].requested.load(std::memory_order_relaxed))return;
-    bind_indicator_visual_targets();
     if(!g_runtime_features.indicator_policy||!g_runtime_features.indicator_slide)return;
     if(g_knobs[6].hook_address||g_knobs[7].hook_address)return;
     bind_indicator_dot_target();
@@ -8595,12 +8456,6 @@ void bind_indicator_first_render() {
     }
     g_slots[kIndicatorDotSlot]={hc_layout_dart_IndicatorDot_address,reinterpret_cast<void*>(hc_layout_indicator_edit_result_entry),
         &hc_layout_dart_IndicatorDot_original,hc_layout_dart_IndicatorDot_source,hc_layout_dart_IndicatorDot_words};
-    if(hc_layout_caret_address)g_slots[kIndicatorCaretSlot]={hc_layout_caret_address,
-        reinterpret_cast<void*>(hc_layout_caret_entry),&hc_layout_caret_original,
-        hc_layout_caret_source,hc_layout_caret_words};
-    if(hc_layout_dot_opacity_address)g_slots[kIndicatorDotOpacitySlot]={hc_layout_dot_opacity_address,
-        reinterpret_cast<void*>(hc_layout_dot_opacity_entry),&hc_layout_dot_opacity_original,
-        hc_layout_dot_opacity_source,hc_layout_dot_opacity_words};
 }
 
 void prime_home_layout_first_render_locked() {
@@ -8645,8 +8500,6 @@ void prime_home_layout_first_render_locked() {
     bind_indicator_first_render();
     const bool workspace_requested=config.knobs[2].enabled||config.knobs[3].enabled||config.knobs[4].enabled;
     if(workspace_requested)bind_workspace_geometry_first_render();
-    // 桌面首次绘制后会缓存标题。仅在字号与行高均匹配时提前绑定，避免首帧加载符号表。
-    const bool early_title=g_runtime_features.desktop_title && bind_desktop_title();
     (void)bind_icon_render();(void)bind_desktop_icon_render();(void)bind_progress_icon_render();
     (void)bind_folder_icon_scale();(void)bind_folder_animation_scale();
     (void)bind_folder_app_return_scale();(void)bind_widget_scale();
@@ -8672,8 +8525,7 @@ void prime_home_layout_first_render_locked() {
         for(size_t i=kGridAutofitSlotBase;i<kGridAutofitSlotBase+2;++i)
             if(g_slots[i].address)order.push_back(i);
     }
-    for(size_t i:{kKnobHookSlotBase+6,kKnobHookSlotBase+7,kIndicatorDotSlot,
-        kIndicatorCaretSlot,kIndicatorDotOpacitySlot})
+    for(size_t i:{kKnobHookSlotBase+6,kKnobHookSlotBase+7,kIndicatorDotSlot})
         if(g_slots[i].address)order.push_back(i);
     // Only requested scale families need installation before dimensions cache.
     // Installing disabled widget/icon banks here needlessly delays first frame;
@@ -8699,10 +8551,6 @@ void prime_home_layout_first_render_locked() {
     if(workspace_requested)for(size_t i=2;i<=3;++i)
         if(g_slots[kKnobHookSlotBase+i].address)order.push_back(kKnobHookSlotBase+i);
     for(size_t i=kDrawerSearchSlot;i<kDrawerSearchSlot+2;++i)if(g_slots[i].address)order.push_back(i);
-    if(early_title) {
-        order.push_back(kDesktopTitleHeightSlot);
-        order.push_back(kDesktopTitleSlot);
-    }
 #ifdef HYPERCEILER_DOCK_NATIVE_MOTION
     const bool guard_ready=order.empty()||home_madvise_prepare_first_render();
     const bool order_valid=nhk::valid_slot_order(g_slots,order);
@@ -9001,7 +8849,7 @@ void prime_native_columns(HookFunction hook, UnhookFunction unhook) {
     g_slots[kNativeColumnsSlot]={address,reinterpret_cast<void*>(hc_native_columns_entry),
         &hc_native_columns_original,source,words};
     __atomic_store_n(&hc_native_columns_request,
-        home_layout::pack_phone_columns(config.cell_x), __ATOMIC_RELEASE);
+        1u|(unsigned(std::clamp(config.cell_x,1,8))<<8),__ATOMIC_RELEASE);
     // The worker's first full bind can finish after the first Dart pipeline.
     // Publish BOTH scalar requests from this same already-read boot snapshot.
     __atomic_store_n(&hc_grid_autofit_requested,
