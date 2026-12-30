@@ -102,6 +102,8 @@
     <string name="aicr_default_browser">默认浏览器</string>
 
     <string name="mishare_use_default_browser">使用默认浏览器打开互传网页链接</string>
+    <string name="mishare_force_share_panel">分享面板显示小米互传</string>
+    <string name="mishare_force_share_panel_desc">强制打开互传 SDK 的可用开关，让分享面板出现附近设备入口；装完需重启分享面板进程（重启手机最稳）</string>
     <string name="voiceassist_use_default_browser">使用默认浏览器打开识屏网页链接</string>
     <string name="system_settings_router_use_default_browser">使用默认浏览器打开小米路由管理</string>
     <string name="quicksearchbox_use_default_browser">使用默认浏览器搜索</string>

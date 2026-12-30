@@ -31,6 +31,12 @@
             android:key="prefs_key_mishare_use_default_browser"
             android:title="@string/mishare_use_default_browser" />
 
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="prefs_key_mishare_force_share_panel"
+            android:title="@string/mishare_force_share_panel"
+            android:summary="@string/mishare_force_share_panel_desc" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>
