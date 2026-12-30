@@ -31,6 +31,18 @@ Per Apache-2.0 §4, the ported files carry a header notice naming the source
 project and this file. HyperCeiler itself is AGPL-3.0-or-later; the derived
 files above remain subject to Apache-2.0 with the notices preserved.
 
+## KeiHome — wallpaper reconnect port
+
+`targets/home/wallpaper_reconnect.{h,cpp}` is derived from KeiHome's
+`wallpaper_reconnect_profile.cpp` and `wallpaper_reconnect_hooks.cpp`
+(<https://github.com/KeiHome/KeiHome>, **Apache License 2.0**). Kept: the
+symbol-free string/ADRP resolver with its four ABI shape checks, the bounded
+backoff retry, the lazy `trigger_reconnect` throttle and the worker-thread
+inline poll. Changed: the launcher image view comes from `dl_iterate_phdr` plus
+`/proc/self/maps` verification instead of the source's own image type; hooks go
+through the `NativeAPIEntries` boundary handed to `native_init` rather than
+KeiHome's own backend; `-Werror` clean under this project's warning set.
+
 ## Zygisk Next API header
 
 `zygisk_next_api.h` is an unmodified upstream API header included with author permission, provided that its source is attributed.
