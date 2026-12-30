@@ -53,10 +53,6 @@ public class Application extends fan.app.Application
 
     @Override
     protected void attachBaseContext(Context base) {
-        if (com.sevtinge.hyperceiler.libhook.provider.HomeDockGlassProvider.isProcess(base)) {
-            super.attachBaseContext(base);
-            return;
-        }
         super.attachBaseContext(com.sevtinge.hyperceiler.utils.LanguageHelper.wrapContext(base));
         AppInitializer.attach(this);
     }
@@ -64,7 +60,6 @@ public class Application extends fan.app.Application
     @Override
     public void onCreate() {
         super.onCreate();
-        if (com.sevtinge.hyperceiler.libhook.provider.HomeDockGlassProvider.isProcess(this)) return;
         // 应用启动阶段，预热非 UI 任务（如 Shell、语言包、权限检查）
         AppInitializer.initOnAppCreate(this);
         syncHookAvailabilityIfUnlocked();

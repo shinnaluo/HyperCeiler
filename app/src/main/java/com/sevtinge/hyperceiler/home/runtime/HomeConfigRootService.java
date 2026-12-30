@@ -182,12 +182,6 @@ public final class HomeConfigRootService extends RootService {
             ModuleLog.i(TAG,"Helper capability probe interactive="+interactive+" locked="+locked
                 +" vibrator="+(vibrator!=null&&vibrator.hasVibrator())
                 +" amplitude="+(vibrator!=null&&vibrator.hasAmplitudeControl()));
-            if(android.os.SystemProperties.getBoolean("debug.hyperceiler.home_glass_probe",false)) {
-                var result=com.sevtinge.hyperceiler.libhook.provider.HomeDockGlassProbe.run(this);
-                ModuleLog.i(TAG,"Helper unparented glass probe frameCommitted="+result.getBoolean("frameCommitted")
-                    +" error="+result.getString("error","")
-                    +", background sampling and desktop attachment not verified");
-            }
         } catch(RuntimeException failure) {ModuleLog.w(TAG,"Helper capability probe failed",failure);}
         finally {stopSelf();}
     }

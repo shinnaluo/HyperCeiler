@@ -70,11 +70,6 @@
             android:fragment="com.sevtinge.hyperceiler.hooker.home.HomeWidgetSettings" />
 
         <Preference
-            android:key="prefs_key_home_dock"
-            android:title="@string/home_dock"
-            android:fragment="com.sevtinge.hyperceiler.hooker.home.HomeDockSettings" />
-
-        <Preference
             android:key="prefs_key_home_other"
             android:title="@string/home_other"
             android:fragment="com.sevtinge.hyperceiler.hooker.home.HomeOtherSettings" />

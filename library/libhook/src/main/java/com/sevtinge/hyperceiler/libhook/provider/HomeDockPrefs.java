@@ -2,9 +2,15 @@
 package com.sevtinge.hyperceiler.libhook.provider;
 
 import java.util.Map;
-import com.sevtinge.hyperceiler.libhook.rules.home.dock.DockUnlockReveal;
 
-/** Dock appearance from the same physical preference revision as native layout. */
+/**
+ * Dock appearance snapshot.
+ *
+ * <p>The dock tuning hooks were removed from this build, so no setting writes these keys any
+ * more. The record and its reader stay because the native layout channel still carries the
+ * eight dock columns, and it has to receive something: a disabled profile keeps the packet
+ * shape stable while telling the launcher to leave the dock alone.
+ */
 public final class HomeDockPrefs {
     private HomeDockPrefs() {}
     public record Profile(boolean enabled,int mode,int color,int height,int margin,int bottom,int radius,int night,int style) {}
@@ -17,14 +23,10 @@ public final class HomeDockPrefs {
             bottom=integer(values,"home_dock_bg_margin_bottom",15),radius=integer(values,"home_dock_bg_radius",30),
             night=integer(values,"home_other_home_mode",0);
         if(mode==null||color==null||height==null||margin==null||bottom==null||radius==null||night==null)return null;
-        int animation=switch(DockUnlockReveal.Style.of((String)style)) {
-            case DAYBREAK -> 0;case DEPTH_FLIP -> 1;case GALE -> 2;case ORBIT_SWEEP -> 3;
-            case RIPPLE -> 4;case PERSPECTIVE_FOLD -> 5;case CAPSULE_FISSION -> 6;case AUTO_AIM -> 7;
-        };
         return new Profile(Boolean.TRUE.equals(enabled)&&!Boolean.FALSE.equals(values.get("prefs_key_framework_api_allow_hook"))
             &&!Boolean.FALSE.equals(values.get("prefs_key_allow_hook")),
             mode==3?3:1,color,Math.clamp(height,0,300),Math.clamp(margin,0,150),Math.clamp(bottom,0,150),
-            Math.clamp(radius,0,60),night==1||night==2?night:0,animation);
+            Math.clamp(radius,0,60),night==1||night==2?night:0,0);
     }
     private static Integer integer(Map<String,?> values,String key,int fallback) {
         Object value=values.get("prefs_key_"+key);

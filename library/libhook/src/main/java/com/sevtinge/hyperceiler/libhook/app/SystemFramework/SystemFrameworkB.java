@@ -104,12 +104,6 @@ public class SystemFrameworkB extends BaseLoad {
         }
         initHook(new com.sevtinge.hyperceiler.libhook.rules.weather.WeatherNativeBridgeOS4(),
             com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion(4f));
-        // Only the authenticated early unlock epoch remains here after rendering migration.
-        initHook(new com.sevtinge.hyperceiler.libhook.rules.home.dock.HomeUnlockTransitionOS4(),
-            com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion(4f));
-        // Legacy renderer remains available until native backend handoff is verified.
-        initHook(new com.sevtinge.hyperceiler.libhook.rules.home.dock.HomeDockWindow(),
-            com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion(4f));
         // Both switches are live in the same provider snapshot as the launcher endpoint.
         initHook(new AllowShareApkFrameworkOS4(),
             com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isHyperOSVersion(4f));
