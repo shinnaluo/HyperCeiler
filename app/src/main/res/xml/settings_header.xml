@@ -18,20 +18,6 @@
 
     <header
         android:icon="@drawable/ic_default"
-        android:id="@+id/calendar"
-        android:summary="com.android.calendar"
-        android:title="@string/calendar"
-        app:inflatedXml="@xml/calendar"/>
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/camera"
-        android:summary="com.android.camera"
-        android:title="@string/camera"
-        android:fragment="com.sevtinge.hyperceiler.hooker.CameraNewFragment"/>
-
-    <header
-        android:icon="@drawable/ic_default"
         android:id="@+id/contacts"
         android:summary="com.android.contacts"
         android:title="@string/contacts"
@@ -64,13 +50,6 @@
         android:summary="com.android.mms"
         android:title="@string/mms"
         app:inflatedXml="@xml/mms"/>
-
-    <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.NfcFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/nfc"
-        android:summary="com.android.nfc"
-        android:title="@string/nfc" />
 
     <header
         android:fragment="com.sevtinge.hyperceiler.hooker.PhoneFragment"
@@ -113,20 +92,6 @@
         android:summary="com.android.server.telecom"
         android:title="@string/telecom"
         app:inflatedXml="@xml/telecom"/>
-
-    <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.SystemSettingsFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/system_settings"
-        android:summary="com.android.settings"
-        android:title="@string/system_settings" />
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/soundrecorder"
-        android:summary="com.android.soundrecorder"
-        android:title="@string/sound_recorder"
-        app:inflatedXml="@xml/soundrecorder"/>
 
     <header
         android:icon="@drawable/ic_default"
@@ -215,13 +180,6 @@
         app:inflatedXml="@xml/backup"/>
 
     <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.MiCloudServiceFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/micloud_service"
-        android:summary="com.miui.cloudservice"
-        android:title="@string/micloud_service" />
-
-    <header
         android:fragment="com.sevtinge.hyperceiler.hooker.ContentExtensionFragment"
         android:icon="@drawable/ic_default"
         android:id="@+id/content_extension"
@@ -241,13 +199,6 @@
         android:summary="com.miui.euicc"
         android:title="@string/lpa"
         app:inflatedXml="@xml/lpa"/>
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/gallery"
-        android:summary="com.miui.gallery"
-        android:title="@string/gallery"
-        app:inflatedXml="@xml/gallery"/>
 
     <header
         android:icon="@drawable/ic_default"
@@ -323,13 +274,6 @@
 
     <header
         android:icon="@drawable/ic_default"
-        android:id="@+id/phrase"
-        android:summary="com.miui.phrase"
-        android:title="@string/phrase"
-        app:inflatedXml="@xml/phrase" />
-
-    <header
-        android:icon="@drawable/ic_default"
         android:id="@+id/powerkeeper"
         android:summary="com.miui.powerkeeper"
         android:title="@string/powerkeeper"
@@ -360,24 +304,10 @@
 
     <header
         android:icon="@drawable/ic_default"
-        android:id="@+id/tsmclient"
-        android:summary="com.miui.tsmclient"
-        android:title="@string/tsmclient"
-        app:inflatedXml="@xml/tsmclient"/>
-
-    <header
-        android:icon="@drawable/ic_default"
         android:id="@+id/voiceassist"
         android:summary="com.miui.voiceassist"
         android:title="@string/voiceassist"
         app:inflatedXml="@xml/voiceassist"/>
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/voicetrigger"
-        android:summary="com.miui.voicetrigger"
-        android:title="@string/voicetrigger"
-        app:inflatedXml="@xml/voicetrigger"/>
 
     <header
         android:fragment="com.sevtinge.hyperceiler.hooker.WeatherFragment"
@@ -387,25 +317,11 @@
         android:title="@string/weather" />
 
     <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.AiasstFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/aiasst"
-        android:summary="com.xiaomi.aiasst.vision"
-        android:title="@string/aiasst" />
-
-    <header
         android:icon="@drawable/ic_default"
         android:id="@+id/aicr"
         android:summary="com.xiaomi.aicr"
         android:title="@string/aicr"
         android:fragment="com.sevtinge.hyperceiler.hooker.AicrFragment" />
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/barrage"
-        android:summary="com.xiaomi.barrage"
-        android:title="@string/barrage"
-        app:inflatedXml="@xml/barrage"/>
 
     <header
         android:icon="@drawable/ic_default"
@@ -423,24 +339,10 @@
 
     <header
         android:icon="@drawable/ic_default"
-        android:id="@+id/mi_settings"
-        android:summary="com.xiaomi.misettings"
-        android:title="@string/mi_settings"
-        app:inflatedXml="@xml/mi_settings"/>
-
-    <header
-        android:icon="@drawable/ic_default"
         android:id="@+id/mtb"
         android:summary="com.xiaomi.mtb"
         android:title="@string/mtb"
         app:inflatedXml="@xml/mtb"/>
-
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/scanner"
-        android:summary="com.xiaomi.scanner"
-        android:title="@string/scanner_hyper"
-        app:inflatedXml="@xml/scanner"/>
 
     <header
         android:icon="@drawable/ic_default"

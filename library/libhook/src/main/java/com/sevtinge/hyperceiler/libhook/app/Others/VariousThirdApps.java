@@ -74,8 +74,7 @@ public class VariousThirdApps extends BaseLoad {
         // cold start: the context/service may not be ready, or the list filtered.
         boolean selectedInputMethod = InputMethodConfig.shouldHookMiuiIme(mPackageName)
             || InputMethodConfig.shouldHookAospIme(mPackageName);
-        boolean needSharedImeHooks = PrefsBridge.getBoolean("various_phrase_clipboardlist")
-            || PrefsBridge.getBoolean("add_clipboard_clear");
+        boolean needSharedImeHooks = PrefsBridge.getBoolean("add_clipboard_clear");
         boolean needClipboardHook = PrefsBridge.getBoolean("sogou_xiaomi_clipboard")
             && (isSogouPackage(mPackageName) || isBaiduPackage(mPackageName));
         boolean needMusicHook = PrefsBridge.getBoolean("system_ui_statusbar_music_switch")

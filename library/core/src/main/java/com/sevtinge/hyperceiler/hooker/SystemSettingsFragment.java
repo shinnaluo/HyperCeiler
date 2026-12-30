@@ -28,7 +28,6 @@ import android.widget.SeekBar;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
 
-import com.sevtinge.hyperceiler.prefs.RecommendPreference;
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;
 import com.sevtinge.hyperceiler.libhook.utils.api.ToastHelper;
@@ -40,7 +39,6 @@ import fan.preference.SeekBarPreferenceCompat;
 
 public class SystemSettingsFragment extends DashboardFragment {
     SwitchPreference mUiMode;
-    RecommendPreference mRecommend;
 
     @Override
     public int getPreferenceScreenResId() {
@@ -63,20 +61,6 @@ public class SystemSettingsFragment extends DashboardFragment {
                 return true;
             });
         }
-
-        Bundle args1 = new Bundle();
-        mRecommend = new RecommendPreference(requireContext());
-        getPreferenceScreen().addPreference(mRecommend);
-
-        args1.putString(":settings:fragment_args_key", "prefs_key_mi_settings_show_fps");
-        args1.putInt(":settings:fragment_resId", R.xml.mi_settings);
-        mRecommend.addRecommendView(getString(R.string.mi_settings_show_fps),
-                null,
-                DashboardFragment.class,
-                args1,
-                R.string.mi_settings
-        );
-
         animationScale();
     }
 

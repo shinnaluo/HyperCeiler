@@ -213,13 +213,6 @@ public class InputMethodClassLoaderDispatcher extends BaseHook {
     private List<InputMethodDexHelper.Loader> buildEnabledLoaders() {
         List<InputMethodDexHelper.Loader> enabledLoaders = new ArrayList<>(4);
 
-        if (PrefsBridge.getBoolean("various_phrase_clipboardlist")) {
-            enabledLoaders.add(InputMethodDexHelper.loader(
-                "ClipboardUnlock",
-                classLoader -> new ClipboardUnlock().initLoader(classLoader)
-            ));
-        }
-
         if (PrefsBridge.getBoolean("add_clipboard_clear")) {
             enabledLoaders.add(InputMethodDexHelper.loader(
                 "ClearClipboard",

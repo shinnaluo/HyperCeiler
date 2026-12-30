@@ -191,8 +191,6 @@
     <string name="vertical">竖屏</string>
     <string name="horizontal">横屏</string>
     <string name="feature">功能</string>
-    <string name="recommend">推荐</string>
-    <string name="editor">编辑</string>
     <string name="enable">启用</string>
     <string name="disable">禁用</string>
     <string name="custom_enable">启用自定义</string>
@@ -202,7 +200,6 @@
     <string name="manufacturer">厂商</string>
     <string name="search">搜索</string>
     <string name="save_to_screen_title">规范保存位置</string>
-    <string name="only_new_version_can_do">仅支持较新的版本</string>
     <string name="use_hyper_blur">使用高级材质</string>
     <string name="system_ui_statusbar_indicator_default_title">常规</string>
     <string name="system_ui_statusbar_indicator_expand_title">扩展</string>
@@ -418,24 +415,7 @@
     <string name="browser_enable_debug_environment_desc">可能导致部分功能失效</string>
     <!--相机-->
     <string name="camera">相机</string>
-    <string name="camera_custom_watermark">自定义机型水印</string>
-    <string name="camera_custom_watermark_manufacturer">厂商信息</string>
-    <string name="camera_custom_watermark_device">机型信息</string>
-    <string name="camera_unlock_4k60">解锁 4K 60fps</string>
-    <string name="camera_unlock_leica">解锁 Leica 定制界面和功能</string>
-    <string name="camera_super_high_quality">解锁超高照片质量</string>
-    <string name="camera_settings_lab_options">启用实验室选项</string>
-    <string name="camera_settings_track_eyes">解锁人眼追焦</string>
-    <string name="camera_max_brightness">使用相机时使屏幕亮度最大</string>
-    <string name="camera_black_leica">黑底 Leica 水印</string>
-    <string name="camera_black_leica_desc">在使用 Leica 水印时，将主题色更改为黑色，部分设备暂不支持</string>
-    <string name="camera_custom_theme_color">自定义主题色</string>
-    <string name="camera_custom_theme_color_picker">选择主题色</string>
-    <string name="camera_cloud_watermark">强制云端下发水印</string>
-    <string name="camera_cloud_watermark_desc">仅支持 6.2 及以上版本，可能会受到 Xiaomi 云服务器影响</string>
     <!--日历-->
-    <string name="calendar">日历</string>
-    <string name="calendar_unlock_subscription">解锁订阅服务</string>
     <!--小米社区-->
     <string name="community">小米社区</string>
     <string name="community_device_modify">机型伪装</string>
@@ -670,7 +650,6 @@
     <string name="system_ui_control_center_zen_fix_desc">修复部分设备在勿扰模式依旧响铃</string>
     <string name="system_ui_controlcenter_new_title">新控制中心</string>
     <string name="system_ui_controlcenter_old_title">经典控制中心</string>
-    <string name="system_ui_controlcenter_unlock_old_title">解锁控制中心样式</string>
     <string name="system_ui_controlcenter_enable_title">自定义行列数</string>
     <string name="system_control_center_old_qs_grid_columns">折叠面板中的列数</string>
     <string name="system_control_center_old_qs_grid_columns_horizontal">折叠面板中的列数（横屏）</string>
@@ -720,8 +699,6 @@
     <string name="system_ui_move_log_to_miui">将 statusbar_gestures.dat 移动到 MIUI 目录</string>
     <!--设置-->
     <string name="system_settings_international_build">国际版本设置页面</string>
-    <string name="system_settings_novelty_haptic_title">解锁新版触感调节页面</string>
-    <string name="system_settings_novelty_haptic_desc">仅支持有 \"声音与触感-触感\" 页面的设备</string>
     <string name="system_settings_unlock_google_header">禁止隐藏 \"Google\" 入口</string>
     <string name="system_settings_unlock_ui_mode">解锁应用布局优化</string>
     <string name="system_settings_usb_mode">接入 USB 时不弹窗</string>
@@ -739,8 +716,6 @@
     <string name="system_settings_linkturbo">解除网络加速应用限制</string>
     <string name="system_settings_safe_wifi">查看已保存的 WIFI 密码</string>
     <string name="system_settings_safe_wifi_desc">解锁管理已保存网络\n路径：设置-WLAN-高级设置-管理保存的网络</string>
-    <string name="system_settings_new_nfc_page">新版 NFC 页面</string>
-    <string name="system_settings_new_nfc_page_desc">此功能会导致不支持的机型默认付款应用无法选中小米钱包</string>
     <string name="system_settings_more_vpn_types">显示更多 VPN 类型</string>
     <string name="system_settings_unlock_xiaomihyperai_entrance">解锁小米澎湃 AI 入口</string>
     <string name="system_settings_unlock_xiaomihyperai_entrance_desc">开启后在设置中展示小米澎湃 AI 入口\n设备 AI 功能支持由小米决定</string>
@@ -807,9 +782,6 @@
     <string name="milink_allow_camera_devices">强制支持摄像头流转</string>
     <string name="milink_fuck_hpplay">阻止生成乐播投屏相关文件</string>
     <!--录音机-->
-    <string name="sound_recorder">录音机</string>
-    <string name="sound_recorder_disable_ai_watermark">禁用水印</string>
-    <string name="sound_recorder_unlock_recording_scene">解锁选择录音场景</string>
     <!--笔记-->
     <string name="notes">笔记</string>
     <string name="notes_disable_ai_watermark">禁用水印</string>
@@ -823,9 +795,6 @@
     <string name="content_extension_link_open_mode">链接打开方式</string>
     <string name="content_extension_link_open_mode_desc">选择一个浏览器以打开链接</string>
     <!--小米云服务-->
-    <string name="micloud_service">小米云服务</string>
-    <string name="micloud_service_list">应用数据云同步补全</string>
-    <string name="micloud_service_list_summary">补全功能如下：\n- 手机可以同步小米创作\n- 国内国际版小米浏览器可以同时同步\n\n注：小米创作的首次同步必须从小米创作的设置中启用授权，否则会提示网络不可用或系统忙请稍后再试</string>
     <!--小米换机-->
     <string name="huanji">小米换机</string>
     <string name="huanji_allow_all_apps">允许迁移所有应用</string>
@@ -838,23 +807,10 @@
     <string name="creation_unlock">解除手机端使用限制</string>
     <!--相册-->
     <string name="gallery">相册</string>
-    <string name="gallery_enable_hdr_enhanced">解锁超动态显示</string>
-    <string name="gallery_enable_pdf">解锁生成 PDF</string>
-    <string name="gallery_enable_ocr">解锁提取文字</string>
-    <string name="gallery_enable_ocr_form">解锁提取表格</string>
-    <string name="gallery_enable_id_photo">解锁证件照</string>
-    <string name="gallery_enable_photo_movie">解锁照片电影</string>
-    <string name="gallery_enable_video_post">解锁视频特效</string>
-    <string name="gallery_enable_video_editor">解锁 Mi 剪辑</string>
-    <string name="gallery_enable_un_privacy_watermark">解除隐私水印字数限制</string>
-    <string name="gallery_enable_un_privacy_watermark_more">开启会略微增加水印密度，这是为了适应更长的字数</string>
-    <string name="gallery_enable_magic_matting">解锁魔法抠图</string>
     <string name="gallery_backup_server">备份服务提供商</string>
     <string name="gallery_backup_server_xiaomi">小米云服务</string>
     <string name="gallery_backup_server_google">Google</string>
     <string name="gallery_backup_server_onedrive">Google 与 OneDrive</string>
-    <string name="gallery_longer_trashbin_time">延长最近删除内容保留时间至 365 天</string>
-    <string name="gallery_longer_trashbin_time_desc">实验性功能，仅支持中国大陆用户</string>
     <!--MIUI 安全组件-->
     <string name="guard_provider_hyperos">系统安全组件</string>
     <string name="guard_provider_disable_upload_applist">阻止自动上传已安装应用列表</string>
@@ -1310,16 +1266,7 @@
     <string name="analytics">Analytics</string>
     <string name="analytics_fuck_guard">禁止收集遥测数据</string>
     <!--小爱翻译-->
-    <string name="aiasst">小爱翻译</string>
-    <string name="aiasst_ai_captions">强制启用实时字幕</string>
-    <string name="aiasst_unlock_split_screen_translation">解锁分屏翻译</string>
     <!--弹幕通知-->
-    <string name="barrage">弹幕通知</string>
-    <string name="barrage_any_barrage">允许所有应用使用弹幕通知</string>
-    <string name="barrage_global_enable">允许全局使用弹幕通知</string>
-    <string name="barrage_not_touchable">弹幕通知不可点击</string>
-    <string name="barrage_custom_barrage_length">自定义弹幕长度</string>
-    <string name="barrage_custom_barrage_length_desc">省略号前的文本长度上限。默认沿用系统限制，部分表情占多个长度单位。修改后需重启弹幕通知。</string>
     <!--Joyose-->
     <string name="joyose">Joyose</string>
     <string name="joyose_cloud_control_title">云控</string>
@@ -1350,9 +1297,6 @@
     <string name="misound_bluetooth_default_effect">默认音效</string>
     <string name="misound_increase_sampling_rate">提高音频采样率</string>
     <!--小米设置-->
-    <string name="mi_settings">小米设置</string>
-    <string name="mi_settings_show_fps">显示更多帧率设置项</string>
-    <string name="mi_settings_show_fps_desc">模块默认解锁全部帧率，不保证全部可用</string>
     <!--鲁班 (MTB)-->
     <string name="mtb">鲁班 (MTB)</string>
     <string name="mtb_auth">绕过鲁班 (MTB) 鉴权</string>
@@ -1371,14 +1315,6 @@
     <string name="sogou_xiaomi_clipboard_desc">解除搜狗输入法、百度输入法及这两个的小米定制版输入法内自身的剪切板数量限制</string>
     <string name="add_clipboard_clear">添加清空剪贴板按钮</string>
     <!--小爱视觉-->
-    <string name="scanner_hyper">AI 扫描</string>
-    <string name="scanner_card">解锁扫名片</string>
-    <string name="scanner_translation">解锁翻译</string>
-    <string name="scanner_ocr">解锁识文字</string>
-    <string name="scanner_document">解锁转文档</string>
-    <string name="scanner_excel">解锁提取表格</string>
-    <string name="scanner_ppt">解锁提取 PPT</string>
-    <string name="scanner_doc_ppt">解锁扫文件</string>
     <!--通话管理-->
     <string name="telecom">通话管理</string>
     <string name="scam_reminder_bypass_caption">允许直接拨打呼叫转移 MMI 码</string>
@@ -1393,11 +1329,6 @@
     <string name="photopicker_disable_reroute">使用原生照片和文件选择器</string>
     <string name="photopicker_disable_reroute_desc">不再使用 HyperOS 相册和文件管理提供的服务</string>
     <!--语音唤醒-->
-    <string name="voicetrigger">语音唤醒</string>
-    <string name="bypass_udk_word_legal_check_caption">允许无网录入唤醒词</string>
-    <string name="bypass_udk_word_legal_check_description">允许在无网状态下录入语音唤醒词</string>
-    <string name="voicetrigger_accuracy_percent_caption">设置唤醒词检测精度</string>
-    <string name="voicetrigger_accuracy_percent_description" formatted="false">更大的值意味着更难被检测到。对于 \"小爱同学\"，其默认值是 0%。设置完毕后，需要重新录入唤醒词</string>
     <!--Sim Activation Service-->
     <string name="sim_activation_service">小米SIM卡激活服务</string>
     <string name="sim_activation_service_disable_activate_when_roaming">禁止卡 2 在漫游时激活服务</string>
@@ -1413,7 +1344,6 @@
     <string name="health_disable_splash_ad">禁用开屏广告</string>
     <string name="health_unlock_foucs_app_sign_white_list_title">允许所有应用发送焦点通知到手表/手环</string>
     <!--剪贴板与常用语-->
-    <string name="phrase">剪贴板与常用语</string>
     <!--其他-->
     <string name="various">其他</string>
     <string name="input_method">输入法</string>
@@ -1816,4 +1746,5 @@
     <string name="system_framework_wallpaper_dim_fail">应用失败，当前仍为 %1$s</string>
     <string name="system_framework_wallpaper_dim_unsupported">当前系统不支持壁纸调暗接口，未做任何修改</string>
     <string name="system_ui_splash_background_dimming">启动遮罩夜间调暗</string>
-    <string name="system_ui_splash_background_dimming_desc">夜间启动应用时，把纯白/浅灰的启动遮罩压到 #181818 附近；品牌色和带图案的启动图保持不变，下次冷启动生效。</string></resources>
+    <string name="system_ui_splash_background_dimming_desc">夜间启动应用时，把纯白/浅灰的启动遮罩压到 #181818 附近；品牌色和带图案的启动图保持不变，下次冷启动生效。</string>
+</resources>

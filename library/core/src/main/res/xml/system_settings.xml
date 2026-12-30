@@ -21,17 +21,6 @@
     app:myLocation="@string/system_settings"
     app:quick_restart="com.android.settings">
     <PreferenceCategory>
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_control_center_unlock_old"
-            android:title="@string/system_ui_controlcenter_unlock_old_title"
-            android:summary="@string/system_settings_restart_systemui_desc"/>
-
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_novelty_haptic"
-            android:summary="@string/system_settings_novelty_haptic_desc"
-            android:title="@string/system_settings_novelty_haptic_title" />
 
         <SwitchPreference
             android:defaultValue="false"
@@ -87,12 +76,6 @@
             android:defaultValue="false"
             android:key="prefs_key_system_settings_linkturbo"
             android:title="@string/system_settings_linkturbo" />
-
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_system_settings_new_nfc_page"
-            android:summary="@string/system_settings_new_nfc_page_desc"
-            android:title="@string/system_settings_new_nfc_page" />
 
         <SwitchPreference
             android:defaultValue="false"

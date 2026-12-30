@@ -66,7 +66,6 @@ public class SystemSettingsB extends BaseLoad {
         // VPN / 网络连接与共享
         initHook(new ViewWifiPasswordHook(), PrefsBridge.getBoolean("system_settings_safe_wifi"));
         initHook(new LinkTurbo(), PrefsBridge.getBoolean("system_settings_linkturbo"));
-        initHook(new NewNFCPage(), PrefsBridge.getBoolean("system_settings_new_nfc_page"));
         initHook(new MoreVpnTypes(), PrefsBridge.getBoolean("system_settings_more_vpn_types"));
 
         // 特色功能
@@ -88,8 +87,6 @@ public class SystemSettingsB extends BaseLoad {
         initHook(new AllowManageAllNotifications(), PrefsBridge.getBoolean("system_framework_allow_manage_all_notifications"));
         initHook(new RunningServices(), true); // 显示原生内存信息
         // initHook(new BluetoothRestrict(), PrefsBridge.getBoolean("various_disable_bluetooth_restrict"));
-        initHook(new ControlCenterStyle(), PrefsBridge.getBoolean("system_control_center_unlock_old"));
-        initHook(NoveltyHaptic.INSTANCE, PrefsBridge.getBoolean("system_settings_novelty_haptic"));
 
         if (isPad()) {
             initHook(new ShowAutoUIMode(), PrefsBridge.getBoolean("system_settings_unlock_ui_mode"));
