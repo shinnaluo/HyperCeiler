@@ -22,10 +22,21 @@ import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.Miui.isPad
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isHyperOSVersion;
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion;
 
+import android.content.Context;
+import android.net.Uri;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
 
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;
+import com.sevtinge.hyperceiler.utils.IconPackInspector;
+
+import java.io.File;
+import java.io.InputStream;
 
 public class HomeOtherSettings extends DashboardFragment {
 
@@ -35,6 +46,11 @@ public class HomeOtherSettings extends DashboardFragment {
     SwitchPreference mEnableMoreSettings;
     SwitchPreference mHideReportText;
     SwitchPreference mDisablePreLoad;
+    Preference mIconPackProbe;
+
+    /** Icon pack import step one: read an OPPO/ColorOS pack without changing anything yet. */
+    private final ActivityResultLauncher<String[]> mIconPackLauncher =
+        registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::inspectIconPack);
 
 
     @Override
@@ -68,7 +84,60 @@ public class HomeOtherSettings extends DashboardFragment {
 
         mEnableMoreSettings = findPreference("prefs_key_home_other_mi_pad_enable_more_setting");
         mEnableMoreSettings.setVisible(isPad() && !isMoreHyperOSVersion(3f));
+
+        mIconPackProbe = findPreference("prefs_key_home_other_icon_pack_probe");
+        if (mIconPackProbe != null) {
+            mIconPackProbe.setOnPreferenceClickListener(preference -> {
+                mIconPackLauncher.launch(new String[] {"*/*"});
+                return true;
+            });
+        }
         HomeOS4AdaptationGate.apply(getPreferenceScreen(), getPreferenceScreenResId());
+    }
+
+    private void inspectIconPack(Uri uri) {
+        if (uri == null) return;
+        Context context = getContext();
+        if (context == null) return;
+        final Context appContext = context.getApplicationContext();
+        new Thread(() -> {
+            IconPackInspector.Report report;
+            try (InputStream in = appContext.getContentResolver().openInputStream(uri)) {
+                report = in == null
+                    ? IconPackInspector.failure("无法读取所选文件")
+                    : IconPackInspector.inspect(in);
+            } catch (Throwable error) {
+                report = IconPackInspector.failure(String.valueOf(error));
+            }
+            File target = new File(appContext.getExternalFilesDir(null), "iconpack_report.txt");
+            String path = target.getAbsolutePath();
+            try {
+                IconPackInspector.writeReport(target, report, String.valueOf(uri));
+            } catch (Throwable error) {
+                path = String.valueOf(error);
+            }
+            final IconPackInspector.Report result = report;
+            final String reportPath = path;
+            if (getActivity() == null) return;
+            getActivity().runOnUiThread(() -> publishIconPackResult(result, reportPath));
+        }, "iconpack-inspect").start();
+    }
+
+    private void publishIconPackResult(IconPackInspector.Report report, String reportPath) {
+        Context context = getContext();
+        if (context == null) return;
+        CharSequence summary;
+        if (report.succeeded()) {
+            summary = context.getString(R.string.home_other_icon_pack_probe_ok,
+                report.mapping.size(), report.matchedCount, report.missingCount);
+        } else {
+            summary = context.getString(R.string.home_other_icon_pack_probe_fail, report.error);
+        }
+        if (mIconPackProbe != null) {
+            mIconPackProbe.setSummary(summary + "\n" + reportPath);
+        }
+        Toast.makeText(context, report.describe() + "\n\n" + reportPath,
+            Toast.LENGTH_LONG).show();
     }
 
 }
