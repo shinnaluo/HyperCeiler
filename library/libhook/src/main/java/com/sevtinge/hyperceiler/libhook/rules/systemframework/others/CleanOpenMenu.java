@@ -46,6 +46,7 @@ import io.github.lingqiqi5211.ezhooktool.xposed.java.IMethodHook;
 public class CleanOpenMenu extends BaseHook {
 
     Class<?> mPackageManagerService;
+    private static final Pair<Boolean, Boolean> NOT_SELECTED = new Pair<>(false, false);
 
     @Override
     public void init() {
@@ -84,12 +85,13 @@ public class CleanOpenMenu extends BaseHook {
             @SuppressWarnings("unchecked")
             public void after(HookParam param) {
                 try {
-                    if (param.getArgs()[0] == null) return;
-                    if (param.getArgs().length < 6) return;
-                    Intent origIntent = (Intent) param.getArgs()[0];
-                    Intent intent = (Intent) origIntent.clone();
+                    Object[] args = param.getArgs();
+                    if (args.length < 6) return;
+                    if (args[0] == null) return;
+                    // 这里只读取 Intent 的字段，不需要 clone：queryIntentActivitiesInternal
+                    // 每次解析都会走到，clone 会按 extras 体积分配一个完整副本。
+                    Intent intent = (Intent) args[0];
                     String action = intent.getAction();
-                    // XposedBridge.log(action + ": " + intent.getType() + " | " + intent.getDataString());
                     if (!Intent.ACTION_VIEW.equals(action)) return;
                     // An explicit intent already names its target; removing it
                     // makes the system report the activity as non-existent.
@@ -102,7 +104,6 @@ public class CleanOpenMenu extends BaseHook {
 
                     Context mContext = (Context) getObjectField(param.getThisObject(), "mContext");
                     String mimeType = getContentType(mContext, intent);
-                    // XposedBridge.log("mimeType: " + mimeType);
 
                     String key = "system_framework_clean_open_apps";
                     Set<String> selectedApps = PrefsBridge.getStringSet(key);
@@ -114,14 +115,16 @@ public class CleanOpenMenu extends BaseHook {
                     Iterator<ResolveInfo> itr = resolved.iterator();
                     while (itr.hasNext()) {
                         resolveInfo = itr.next();
-                        Pair<Boolean, Boolean> isRemove = isRemoveApp(false, mContext, resolveInfo.activityInfo.packageName, selectedApps, mimeType);
+                        String pkgName = resolveInfo.activityInfo.packageName;
+                        Pair<Boolean, Boolean> isRemove = isRemoveApp(pkgName, selectedApps, mimeType);
+                        // 未被勾选的候选不需要探测双开，省掉每次解析里 N 次 PMS 查询。
+                        if (!isRemove.first) continue;
                         boolean hasDual = false;
                         try {
-                            hasDual = callMethod(pm, "getPackageInfoAsUser", resolveInfo.activityInfo.packageName, 0, 999) != null;
+                            hasDual = callMethod(pm, "getPackageInfoAsUser", pkgName, 0, 999) != null;
                         } catch (Throwable ignore) {
                         }
-                        if ((isRemove.first && !hasDual) || isRemove.first && hasDual && isRemove.second)
-                            itr.remove();
+                        if (!hasDual || isRemove.second) itr.remove();
                     }
 
                     // Never leave the caller with nowhere to go: if every
@@ -150,7 +153,7 @@ public class CleanOpenMenu extends BaseHook {
                 if (mContext == null || mAimPackageName == null) return;
                 Set<String> selectedApps = PrefsBridge.getStringSet("system_framework_clean_open_apps");
                 String mimeType = getContentType(mContext, mOriginalIntent);
-                Pair<Boolean, Boolean> isRemove = isRemoveApp(true, mContext, mAimPackageName, selectedApps, mimeType);
+                Pair<Boolean, Boolean> isRemove = isRemoveApp(mAimPackageName, selectedApps, mimeType);
 
                 View mRootView = (View) getObjectField(param.getThisObject(), "mRootView");
                 int appResId1 = mContext.getResources().getIdentifier("app1", "id", "android.miui");
@@ -162,27 +165,25 @@ public class CleanOpenMenu extends BaseHook {
             }
         });
         // if (!findAndHookMethodSilently(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, int.class, int.class, int.class, boolean.class, boolean.class, hook))
-        // findAndHookMethod(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, int.class, int.class, hook);//error
     }
     // if (!findAndHookMethodSilently(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, long.class, long.class, int.class, boolean.class, boolean.class, hook))
-    // findAndHookMethod(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, long.class, int.class, hook);
     //}
 
 
-    // 存在问题
-    private static Pair<Boolean, Boolean> isRemoveApp(boolean dynamic, Context context, String pkgName, Set<String> selectedApps, String mimeType) {
+    /**
+     * 判定某个候选是否被勾选清理。
+     * 先看「打开方式」勾选集合：三种键（包名 / 包名|0 / 包名|999）都不在集合里就无需读取
+     * mime 掩码，避免在每次 intent 解析里对每个候选各做两次偏好读取与字符串拼接。
+     */
+    private static Pair<Boolean, Boolean> isRemoveApp(String pkgName, Set<String> selectedApps, String mimeType) {
+        boolean selectedOriginal = selectedApps.contains(pkgName) || selectedApps.contains(pkgName + "|0");
+        boolean selectedDual = selectedApps.contains(pkgName + "|999");
+        if (!selectedOriginal && !selectedDual) return NOT_SELECTED;
         String key = "system_framework_clean_open_apps";
-        int mimeFlags0;
-        int mimeFlags999;
-        if (dynamic) {
-            mimeFlags0 = PrefsBridge.getInt(key + "_" + pkgName + "|0", AppsTool.MimeType.ALL);
-            mimeFlags999 = PrefsBridge.getInt(key + "_" + pkgName + "|999", AppsTool.MimeType.ALL);
-        } else {
-            mimeFlags0 = PrefsBridge.getInt(key + "_" + pkgName + "|0", AppsTool.MimeType.ALL);
-            mimeFlags999 = PrefsBridge.getInt(key + "_" + pkgName + "|999", AppsTool.MimeType.ALL);
-        }
-        boolean removeOriginal = (selectedApps.contains(pkgName) || selectedApps.contains(pkgName + "|0")) && hideMimeType(mimeFlags0, mimeType);
-        boolean removeDual = selectedApps.contains(pkgName + "|999") && hideMimeType(mimeFlags999, mimeType);
+        boolean removeOriginal = selectedOriginal
+            && hideMimeType(PrefsBridge.getInt(key + "_" + pkgName + "|0", AppsTool.MimeType.ALL), mimeType);
+        boolean removeDual = selectedDual
+            && hideMimeType(PrefsBridge.getInt(key + "_" + pkgName + "|999", AppsTool.MimeType.ALL), mimeType);
         return new Pair<>(removeOriginal, removeDual);
     }
 

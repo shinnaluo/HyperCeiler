@@ -61,13 +61,14 @@ public class CleanProcessTextMenu extends BaseHook {
             @SuppressWarnings("unchecked")
             public void after(HookParam param) {
                 try {
-                    if (param.getArgs()[0] == null) return;
-                    Intent origIntent = (Intent) param.getArgs()[0];
-                    String action = origIntent.getAction();
+                    Object[] args = param.getArgs();
+                    if (args[0] == null) return;
+                    // 仅读取 Intent 字段，无需 clone 出一份完整副本。
+                    Intent intent = (Intent) args[0];
+                    String action = intent.getAction();
                     if (action == null) return;
                     if (!action.equals(Intent.ACTION_PROCESS_TEXT))
                         return;
-                    Intent intent = (Intent) origIntent.clone();
                     if (intent.hasExtra("HyperCeiler") &&
                             intent.getBooleanExtra("HyperCeiler", false))
                         return;
@@ -79,19 +80,19 @@ public class CleanProcessTextMenu extends BaseHook {
                     Iterator<ResolveInfo> itr = resolved.iterator();
                     while (itr.hasNext()) {
                         resolveInfo = itr.next();
+                        String pkgName = resolveInfo.activityInfo.packageName;
                         boolean removeOriginal =
-                                selectedApps.contains(resolveInfo.activityInfo.packageName) ||
-                                selectedApps.contains(resolveInfo.activityInfo.packageName + "|0");
-                        boolean removeDual =
-                                selectedApps.contains(resolveInfo.activityInfo.packageName + "|999");
+                                selectedApps.contains(pkgName) ||
+                                selectedApps.contains(pkgName + "|0");
+                        // 未勾选原版的候选不会移除，跳过双开探测以省掉每次选词解析的 PMS 查询。
+                        if (!removeOriginal) continue;
+                        boolean removeDual = selectedApps.contains(pkgName + "|999");
                         boolean hasDual = false;
                         try {
-                            hasDual = callMethod(pm, "getPackageInfoAsUser",
-                                    resolveInfo.activityInfo.packageName, 0, 999) != null;
+                            hasDual = callMethod(pm, "getPackageInfoAsUser", pkgName, 0, 999) != null;
                         } catch (Throwable ignore) {
                         }
-                        if ((removeOriginal && !hasDual) || removeOriginal && hasDual && removeDual)
-                            itr.remove();
+                        if (!hasDual || removeDual) itr.remove();
                     }
                     param.setResult(resolved);
                 } catch (Throwable t) {

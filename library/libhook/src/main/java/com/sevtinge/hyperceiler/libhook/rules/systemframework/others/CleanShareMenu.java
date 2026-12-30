@@ -63,14 +63,16 @@ public class CleanShareMenu extends BaseHook {
             @SuppressWarnings("unchecked")
             public void after(HookParam param) {
                 try {
-                    if (param.getArgs()[0] == null) return;
-                    Intent origIntent = (Intent) param.getArgs()[0];
-                    String action = origIntent.getAction();
+                    Object[] args = param.getArgs();
+                    if (args[0] == null) return;
+                    // 仅读取 Intent 字段，clone 会在每次分享面板解析时多一份完整副本。
+                    Intent intent = (Intent) args[0];
+                    String action = intent.getAction();
                     if (action == null) return;
                     if (!action.equals(Intent.ACTION_SEND) && !action.equals(Intent.ACTION_SENDTO) && !action.equals(Intent.ACTION_SEND_MULTIPLE))
                         return;
-                    Intent intent = (Intent) origIntent.clone();
-                    if (intent.getDataString() != null && intent.getDataString().contains(":"))
+                    String dataString = intent.getDataString();
+                    if (dataString != null && dataString.contains(":"))
                         return;
                     if (intent.getComponent() != null || intent.getPackage() != null)
                         return;
@@ -86,15 +88,17 @@ public class CleanShareMenu extends BaseHook {
                     Iterator<ResolveInfo> itr = resolved.iterator();
                     while (itr.hasNext()) {
                         resolveInfo = itr.next();
-                        boolean removeOriginal = selectedApps.contains(resolveInfo.activityInfo.packageName) || selectedApps.contains(resolveInfo.activityInfo.packageName + "|0");
-                        boolean removeDual = selectedApps.contains(resolveInfo.activityInfo.packageName + "|999");
+                        String pkgName = resolveInfo.activityInfo.packageName;
+                        boolean removeOriginal = selectedApps.contains(pkgName) || selectedApps.contains(pkgName + "|0");
+                        // 未勾选原版的候选不会移除，无需再探测双开（省掉每次解析的 N 次 PMS 查询）。
+                        if (!removeOriginal) continue;
+                        boolean removeDual = selectedApps.contains(pkgName + "|999");
                         boolean hasDual = false;
                         try {
-                            hasDual = callMethod(pm, "getPackageInfoAsUser", resolveInfo.activityInfo.packageName, 0, 999) != null;
+                            hasDual = callMethod(pm, "getPackageInfoAsUser", pkgName, 0, 999) != null;
                         } catch (Throwable ignore) {
                         }
-                        if ((removeOriginal && !hasDual) || removeOriginal && hasDual && removeDual)
-                            itr.remove();
+                        if (!hasDual || removeDual) itr.remove();
                     }
                     if (resolved.isEmpty()) resolved.addAll(original);
                     param.setResult(resolved);
@@ -136,10 +140,8 @@ public class CleanShareMenu extends BaseHook {
             }
         });
         // if (!findAndHookMethodSilently(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, int.class, int.class, int.class, boolean.class, boolean.class, hook))
-        // findAndHookMethod(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, int.class, int.class, hook);//error
     }
     // if (!findAndHookMethodSilently(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, long.class, long.class, int.class, boolean.class, boolean.class, hook))
-    // findAndHookMethod(mPackageManagerService, "queryIntentActivitiesInternal", Intent.class, String.class, long.class, int.class, hook);
     //}
 
 }
