@@ -133,19 +133,7 @@
             android:summary="@string/home_gesture_line_double_click_desc"
             android:title="@string/home_gesture_line_double_click" />
 
-        <!--Preference
-            android:key="prefs_key_home_gesture_swipe_and_stop"
-            android:title="@string/home_gesture_swipe_and_stop"
-            android:summary="@string/home_gesture_swipe_and_stop_desc"
-            android:fragment="com.sevtinge.hyperceiler.oldui.main.sub.MultiActionSettings"/-->
 
-        <!--<Preference
-            android:key="prefs_key_home_gesture_pinch"
-            android:title="@string/home_gesture_pinch" />
-
-        <Preference
-            android:key="prefs_key_home_gesture_spread"
-            android:title="@string/home_gesture_spread" />-->
 
     </PreferenceCategory>
 

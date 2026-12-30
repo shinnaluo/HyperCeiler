@@ -135,17 +135,6 @@
             app:showSeekBarValue="true"
             app:stepValue="1" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_system_ui_island_media_control_media_button_layout_switch"
-            android:key="prefs_key_system_ui_island_media_control_media_button_custom"
-            android:title="@string/system_ui_control_center_media_control_media_button_custom"
-            app:defaultValue="140"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="200"
-            app:minValue="50"
-            app:showSeekBarValue="true"
-            app:stepValue="1" />
 
         <SwitchPreference
             android:defaultValue="false"

@@ -37,11 +37,6 @@
 
 
 
-        <ColorPickerPreference
-            android:dependency="prefs_key_home_drawer_blur_super"
-            android:title="@string/home_dock_bg_color"
-            android:key="prefs_key_home_drawer_blur_super_bg_color"
-            android:defaultValue="-1" />
 
 
     </PreferenceCategory>

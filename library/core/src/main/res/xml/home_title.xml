@@ -58,18 +58,8 @@
             android:title="@string/home_other_icon_monet_color" />
 
 
-        <ColorPickerPreference
-            android:defaultValue="-1"
-            android:dependency="prefs_key_home_other_use_edit_color"
-            android:key="prefs_key_home_other_your_color_qwq"
-            android:title="@string/home_other_your_color" />
 
 
-        <ColorPickerPreference
-            android:defaultValue="-1"
-            android:dependency="prefs_key_home_title_notif_color"
-            android:key="prefs_key_home_title_notif_color_picker"
-            android:title="@string/home_title_notif_color_picker" />
 
     </PreferenceCategory>
 
