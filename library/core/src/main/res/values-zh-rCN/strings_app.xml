@@ -342,8 +342,6 @@
     <string name="system_framework_clean_process_text_menu">清理文本上下文菜单</string>
     <string name="system_framework_clean_process_text_apps">已选应用</string>
     <string name="system_framework_clean_process_text_apps_desc">选中的应用将不会出现在文本上下文菜单内</string>
-    <string name="system_framework_auto_start_apps">已选应用</string>
-    <string name="system_framework_auto_start_apps_desc">选中的应用将不会被限制链限制，能够自启动</string>
     <string name="system_other_flag_secure">允许截屏</string>
     <string name="system_other_flag_secure_desc">允许对任意应用进行截屏和录屏</string>
     <string name="system_other_delete_on_post_notification">移除上层显示通知</string>
@@ -484,7 +482,6 @@
     <string name="system_ui_lock_screen_allow_third_face">允许三方锁屏界面唤醒系统验证识别</string>
     <string name="system_ui_lock_screen_allow_third_face_desc">允许在第三方应用显示的锁屏界面时，正常使用人脸及指纹识别</string>
     <string name="system_ui_lock_screen_disable_unlock_by_ble_toast">禁止显示 \"已通过蓝牙设备解锁\" Toast</string>
-    <string name="system_ui_lock_screen_linkage_anim">覆盖联动息屏壁纸动画参数</string>
     <string name="system_ui_statusbar_title">状态栏</string>
     <string name="system_ui_statusbar_iconmanage_title">图标</string>
     <string name="system_ui_statusbar_network_speed_indicator_title">网速指示器</string>

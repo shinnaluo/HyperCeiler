@@ -34,7 +34,6 @@ public class LockScreenSettings extends DashboardFragment {
     SwitchPreference mHideRightButton; // 隐藏右侧按钮
     SwitchPreference mBlurButton; // 锁屏模糊按钮
     SwitchPreference mChangeCV; // 显示充电动画
-    SwitchPreference mAnim; // 联动动画
     DropDownPreference mHideLeftButtonNew; // 左侧按钮自定义
 
     @Override
@@ -48,7 +47,6 @@ public class LockScreenSettings extends DashboardFragment {
         mHideLeftButtonNew = findPreference("prefs_key_system_ui_lock_screen_bottom_left_button");
         mBlurButton = findPreference("prefs_key_system_ui_lock_screen_blur_button");
         mChangeCV = findPreference("prefs_key_system_ui_lock_screen_show_charging_cv");
-        mAnim = findPreference("prefs_key_system_ui_lock_screen_linkage_anim");
 
         if (isPad()) {
             setFuncHint(mHideLeftButtonNew, 1);
@@ -58,7 +56,6 @@ public class LockScreenSettings extends DashboardFragment {
             setPreVisible(mHideLeftButtonNew, false);
             setPreVisible(mHideRightButton, false);
             setFuncHint(mChangeCV, 1);
-            setFuncHint(mAnim, 1);
         } else if (isMoreSmallVersion(200, 2f)) {
             setFuncHint(mHideLeftButtonNew, 2);
             setFuncHint(mHideRightButton, 2);

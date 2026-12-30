@@ -211,16 +211,4 @@
             android:title="@string/system_framework_clean_process_text_apps" />
 
     </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/system_framework_other_title"
-        app:isPreferenceVisible="false">
-
-        <Preference
-            android:dependency="prefs_key_system_framework_auto_start_menu"
-            android:key="prefs_key_system_framework_auto_start_apps"
-            android:summary="@string/system_framework_auto_start_apps_desc"
-            android:title="@string/system_framework_auto_start_apps" />
-
-    </PreferenceCategory>
 </PreferenceScreen>
