@@ -194,4 +194,13 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/system_ui_splash_background_dimming">
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="prefs_key_system_ui_splash_background_dimming"
+            android:summary="@string/system_ui_splash_background_dimming_desc"
+            android:title="@string/system_ui_splash_background_dimming" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

@@ -82,6 +82,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemui.other.GuidedAccessDialogB
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.MonetThemeOverlay;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.NotificationFreeform;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.RemoveMiuiMultiWinSwitch;
+import com.sevtinge.hyperceiler.libhook.rules.systemui.other.SplashBackgroundDimming;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.UiLockApp;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.UnlockClipboard;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.NewPluginHelperKt;
@@ -342,6 +343,9 @@ public class SystemUIB extends BaseLoad {
 
         // 磁贴
         initHook(new FiveGTile(), PrefsBridge.getStringAsInt("system_control_center_5g_new_tile", 0) != 0);
+
+        // 启动遮罩夜间调暗
+        initHook(SplashBackgroundDimming.INSTANCE, PrefsBridge.getBoolean("system_ui_splash_background_dimming"));
     }
 
     private void isPadLoaded() {

@@ -2252,4 +2252,5 @@
     <string name="system_framework_wallpaper_dim_ok">已应用，当前壁纸调暗量 %1$s</string>
     <string name="system_framework_wallpaper_dim_fail">应用失败，当前仍为 %1$s</string>
     <string name="system_framework_wallpaper_dim_unsupported">当前系统不支持壁纸调暗接口，未做任何修改</string>
-</resources>
+    <string name="system_ui_splash_background_dimming">启动遮罩夜间调暗</string>
+    <string name="system_ui_splash_background_dimming_desc">夜间启动应用时，把纯白/浅灰的启动遮罩压到 #181818 附近；品牌色和带图案的启动图保持不变，下次冷启动生效。</string></resources>
