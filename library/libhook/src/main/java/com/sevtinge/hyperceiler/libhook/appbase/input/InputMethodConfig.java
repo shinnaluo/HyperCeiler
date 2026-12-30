@@ -22,7 +22,6 @@ package com.sevtinge.hyperceiler.libhook.appbase.input;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.sevtinge.hyperceiler.common.log.XposedLog;
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 
 import java.util.Collections;

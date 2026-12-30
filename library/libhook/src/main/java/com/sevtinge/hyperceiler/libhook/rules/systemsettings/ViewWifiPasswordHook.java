@@ -22,7 +22,6 @@ import static com.sevtinge.hyperceiler.libhook.utils.hookapi.tool.AppsTool.getMo
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.view.View;
 import android.widget.Button;

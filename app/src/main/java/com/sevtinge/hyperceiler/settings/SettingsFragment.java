@@ -57,7 +57,6 @@ import com.sevtinge.hyperceiler.utils.ScopeManager;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 import fan.appcompat.app.AlertDialog;

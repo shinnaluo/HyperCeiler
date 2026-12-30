@@ -43,7 +43,6 @@ import com.sevtinge.hyperceiler.libhook.utils.api.DisplayUtils;
 import com.sevtinge.hyperceiler.utils.EggHelper;
 import com.sevtinge.hyperceiler.utils.NotificationHelper;
 import com.sevtinge.hyperceiler.utils.PermissionUtils;
-import com.sevtinge.hyperceiler.utils.PersistConfig;
 import com.sevtinge.hyperceiler.utils.SettingsFeatures;
 
 import java.security.SecureRandom;

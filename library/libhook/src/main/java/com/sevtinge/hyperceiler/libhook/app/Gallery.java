@@ -21,16 +21,6 @@ package com.sevtinge.hyperceiler.libhook.app;
 import com.hchen.database.HookBase;
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 import com.sevtinge.hyperceiler.libhook.base.BaseLoad;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableHdrEnhance;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableIdPhoto;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableMagicMatting;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableOcr;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableOcrForm;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnablePdf;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnablePhotoMovie;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableVideoEditor;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.EnableVideoPost;
-import com.sevtinge.hyperceiler.libhook.rules.gallery.LongerTrashbinTime;
 import com.sevtinge.hyperceiler.libhook.rules.screenshot.ScreenshotSaveMode;
 
 @HookBase(targetPackage = "com.miui.gallery")

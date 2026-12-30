@@ -22,7 +22,6 @@ import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.Miui.isPad
 import static com.sevtinge.hyperceiler.sub.SubPickerActivity.ALL_APPS_MODE;
 
 import android.content.Intent;
-import android.os.Bundle;
 import android.widget.SeekBar;
 
 import androidx.preference.Preference;

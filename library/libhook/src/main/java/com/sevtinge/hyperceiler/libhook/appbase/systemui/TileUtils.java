@@ -19,7 +19,6 @@
 package com.sevtinge.hyperceiler.libhook.appbase.systemui;
 
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.Miui.isPad;
-import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion;
 
 import android.annotation.SuppressLint;
 import android.content.Context;

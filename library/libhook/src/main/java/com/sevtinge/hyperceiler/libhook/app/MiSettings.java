@@ -22,7 +22,6 @@ import com.hchen.database.HookBase;
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 import com.sevtinge.hyperceiler.libhook.base.BaseLoad;
 import com.sevtinge.hyperceiler.libhook.rules.misettings.CustomRefreshRate;
-import com.sevtinge.hyperceiler.libhook.rules.misettings.ShowMoreFpsList;
 
 @HookBase(targetPackage = "com.xiaomi.misettings")
 public class MiSettings extends BaseLoad {

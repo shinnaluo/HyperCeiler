@@ -27,7 +27,6 @@ import android.os.Bundle;
 import android.os.Handler;
 
 import androidx.preference.Preference;
-import androidx.preference.SwitchPreference;
 
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;

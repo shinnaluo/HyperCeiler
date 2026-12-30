@@ -23,7 +23,6 @@ import com.sevtinge.hyperceiler.common.log.XposedLog;
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 import com.sevtinge.hyperceiler.libhook.base.BaseHook;
 import com.sevtinge.hyperceiler.libhook.rules.various.clipboard.ClearClipboard;
-import com.sevtinge.hyperceiler.libhook.rules.various.clipboard.ClipboardUnlock;
 import com.sevtinge.hyperceiler.libhook.rules.various.clipboard.UnlockIme;
 import com.sevtinge.hyperceiler.libhook.rules.various.input.MiAospIme;
 

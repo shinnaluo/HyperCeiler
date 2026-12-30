@@ -2,13 +2,11 @@
 package com.sevtinge.hyperceiler.libhook.rules.home.recent;
 
 import android.app.KeyguardManager;
-import android.content.Context;
 import android.os.Binder;
 import android.os.Parcel;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import com.sevtinge.hyperceiler.common.log.ModuleLog;
-import com.sevtinge.hyperceiler.libhook.provider.HomeRecentsHapticPrefs;
 import com.sevtinge.hyperceiler.libhook.rules.home.dock.HomeLayoutNativeEndpointOS4;
 import com.sevtinge.hyperceiler.libhook.rules.home.gesture.HomeQuickSwitchOS4;
 import com.sevtinge.hyperceiler.libhook.utils.api.ContextUtils;

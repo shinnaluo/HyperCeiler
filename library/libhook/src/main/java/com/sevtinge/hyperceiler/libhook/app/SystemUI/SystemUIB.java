@@ -28,7 +28,6 @@ import com.sevtinge.hyperceiler.libhook.base.BaseLoad;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.AllowManageAllNotifications;
 import com.sevtinge.hyperceiler.libhook.rules.systemsettings.MoreNotificationSettings;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.AutoDismissExpandedPopupsHook;
-import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.ControlCenterStyle;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.CustomCarrierText;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.DisableTransparent;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.controlcenter.ExpandNotificationKt;
@@ -97,7 +96,6 @@ import com.sevtinge.hyperceiler.libhook.rules.systemui.statusbar.network.NewNetw
 import com.sevtinge.hyperceiler.libhook.utils.hookapi.systemui.MiuiStub;
 import com.sevtinge.hyperceiler.libhook.utils.hookapi.systemui.controlcenter.MediaControlBgFactory;
 
-import java.util.Objects;
 
 @HookBase(targetPackage = "com.android.systemui", minSdk = 36)
 public class SystemUIB extends BaseLoad {
