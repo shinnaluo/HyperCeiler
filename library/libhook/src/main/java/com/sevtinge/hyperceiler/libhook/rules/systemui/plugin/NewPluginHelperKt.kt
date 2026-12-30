@@ -41,7 +41,6 @@ import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.systemui.QsTileSup
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.systemui.StartCollpasedColumnPress
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.systemui.UnlockCarSicknessTile
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.systemui.VolumeOrQSBrightnessValue
-import com.sevtinge.hyperceiler.libhook.rules.systemui.statusbar.island.FocusNotifLyric
 import com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreSmallVersion
 import com.sevtinge.hyperceiler.libhook.utils.hookapi.PluginFactory
 import io.github.lingqiqi5211.ezhooktool.core.findMethod
@@ -289,9 +288,6 @@ object NewPluginHelperKt : BaseHook() {
                 XposedLog.d(TAG, lpparam.packageName, "Plugin for sysui NotificationStatPluginImpl loaded.")
 
                 val enabledLoaders = ArrayList<Pair<String, (ClassLoader) -> Unit>>(1)
-                if (PrefsBridge.getBoolean("system_ui_statusbar_music_switch") || PrefsBridge.getBoolean("system_ui_unlock_all_focus")) {
-                    enabledLoaders.add(Pair("FocusNotifLyric", FocusNotifLyric::initLoader))
-                }
                 loadClassLoaders(componentName.toString(), classLoader, enabledLoaders)
             }
 

@@ -27,7 +27,6 @@ import android.widget.TextView
 import java.lang.ref.WeakReference
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge
 import com.sevtinge.hyperceiler.libhook.base.BaseHook
-import com.sevtinge.hyperceiler.libhook.rules.systemui.statusbar.battery.BatteryDetailIndicator
 import com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isMoreHyperOSVersion
 import com.sevtinge.hyperceiler.libhook.utils.api.DisplayUtils.dp2px
 import io.github.lingqiqi5211.ezhooktool.xposed.dsl.getObjectField
@@ -71,7 +70,7 @@ object NewNetworkSpeedStyle : BaseHook() {
         Constructors.find(nsvCls)
             .toList().createAfterHooks { param ->
                     val meter = param.thisObject as View
-                    if (meter.getTag(viewInitedTag) != null || "slot_text_icon" == meter.tag || BatteryDetailIndicator.isCreatingCustomIcon) {
+                    if (meter.getTag(viewInitedTag) != null || "slot_text_icon" == meter.tag) {
                         return@createAfterHooks
                     }
                     meter.setTag(viewInitedTag, true)

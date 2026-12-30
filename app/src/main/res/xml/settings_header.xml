@@ -205,12 +205,7 @@
         android:summary="com.miui.carlink"
         android:title="@string/carlink" />
 
-    <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.AodFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/aod"
-        android:summary="com.miui.aod"
-        android:title="@string/aod_hyperos" />
+    
 
     <header
         android:icon="@drawable/ic_default"
@@ -275,12 +270,7 @@
         android:title="@string/huanji"
         app:inflatedXml="@xml/huanji"/>
 
-    <header
-        android:fragment="com.sevtinge.hyperceiler.hooker.MediaeditorFragment"
-        android:icon="@drawable/ic_default"
-        android:id="@+id/mediaeditor"
-        android:summary="com.miui.mediaeditor"
-        android:title="@string/mediaeditor" />
+    
 
     <header
         android:fragment="com.sevtinge.hyperceiler.hooker.MiShareFragment"
@@ -345,12 +335,7 @@
         android:title="@string/powerkeeper"
         app:inflatedXml="@xml/powerkeeper"/>
 
-    <header
-        android:icon="@drawable/ic_default"
-        android:id="@+id/screen_recorder"
-        android:summary="com.miui.screenrecorder"
-        android:title="@string/screenrecorder"
-        app:inflatedXml="@xml/screenrecorder"/>
+    
 
     <header
         android:icon="@drawable/ic_default"
@@ -449,7 +434,6 @@
         android:summary="com.xiaomi.mtb"
         android:title="@string/mtb"
         app:inflatedXml="@xml/mtb"/>
-
 
     <header
         android:icon="@drawable/ic_default"
