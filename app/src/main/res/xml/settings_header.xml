@@ -101,6 +101,13 @@
         app:inflatedXml="@xml/system_ui"/>
 
     <header
+        android:fragment="com.sevtinge.hyperceiler.hooker.SystemSettingsFragment"
+        android:icon="@drawable/ic_default"
+        android:id="@+id/system_settings"
+        android:summary="com.android.settings"
+        android:title="@string/system_settings" />
+
+    <header
         android:icon="@drawable/ic_default"
         android:id="@+id/various_theme"
         android:summary="com.android.thememanager"
