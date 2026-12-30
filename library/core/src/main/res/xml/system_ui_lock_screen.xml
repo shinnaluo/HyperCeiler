@@ -103,35 +103,9 @@
             android:summary="@string/system_ui_lock_screen_default_theme"
             android:title="@string/system_ui_lock_screen_show_charging_cv" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:dependency="prefs_key_system_ui_lock_screen_show_charging_cv"
-            android:key="prefs_key_system_ui_show_charging_c_more"
-            android:title="@string/system_ui_lock_screen_show_charging_c_more" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:dependency="prefs_key_system_ui_lock_screen_show_charging_cv"
-            android:key="prefs_key_system_ui_show_battery_temperature"
-            android:title="@string/system_ui_lock_screen_show_battery_temperature" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:dependency="prefs_key_system_ui_lock_screen_show_charging_cv"
-            android:key="prefs_key_system_ui_lock_screen_show_spacing_value"
-            android:title="@string/system_ui_lock_screen_show_spacing" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_system_ui_lock_screen_show_spacing_value"
-            android:key="prefs_key_system_ui_lock_screen_show_spacing"
-            android:layout="@layout/miuix_preference_widget_seekbar_compat_no_title"
-            app:defaultValue="6"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%.1f s"
-            app:maxValue="10"
-            app:minValue="2"
-            app:dividerValue="2"
-            app:stepValue="1" />
 
     </PreferenceCategory>
 
@@ -167,29 +141,7 @@
             android:key="prefs_key_system_ui_lock_screen_linkage_anim"
             android:title="@string/system_ui_lock_screen_linkage_anim" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_system_ui_lock_screen_linkage_anim"
-            android:key="prefs_key_system_ui_lock_screen_linkage_anim_on"
-            android:title="@string/system_ui_lock_screen_linkage_anim_on"
-            app:defaultValue="300"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%.2f f"
-            app:maxValue="1600"
-            app:minValue="100"
-            app:dividerValue="100"
-            app:stepValue="1" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_system_ui_lock_screen_linkage_anim"
-            android:key="prefs_key_system_ui_lock_screen_linkage_anim_off"
-            android:title="@string/system_ui_lock_screen_linkage_anim_off"
-            app:defaultValue="200"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%.2f f"
-            app:maxValue="1600"
-            app:minValue="100"
-            app:dividerValue="100"
-            app:stepValue="1" />
 
     </PreferenceCategory>
 

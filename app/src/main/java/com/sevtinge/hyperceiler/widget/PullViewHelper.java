@@ -346,35 +346,4 @@ public class PullViewHelper {
             notifyListenerEnterPrivate();
         }
     }
-
-    public static class PendingTask {
-
-        private boolean mRemovePullRefresh = false;
-        private boolean mRemovePullLoad = false;
-        private boolean mRemovePrivate = false;
-
-        public boolean isRemovePrivate() {
-            return this.mRemovePrivate;
-        }
-
-        public boolean isRemovePullLoad() {
-            return mRemovePullLoad;
-        }
-
-        public boolean isRemovePullRefresh() {
-            return mRemovePullRefresh;
-        }
-
-        public void setRemovePrivate(boolean removePrivate) {
-            mRemovePrivate = removePrivate;
-        }
-
-        public void setRemovePullLoad(boolean pullLoad) {
-            mRemovePullLoad = pullLoad;
-        }
-
-        public void setRemovePullRefresh(boolean pullRefresh) {
-            mRemovePullRefresh = pullRefresh;
-        }
-    }
 }

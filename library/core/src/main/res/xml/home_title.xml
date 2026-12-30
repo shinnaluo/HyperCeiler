@@ -21,21 +21,7 @@
     app:myLocation="@string/home_title"
     app:quick_restart="com.miui.home">
     <PreferenceCategory android:title="@string/home_title_icon_title">
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_large_icon_enable"
-            android:title="@string/home_large_icon_corner_radius" />
 
-        <SeekBarPreferenceCompat
-            app:defaultValue="32"
-            android:dependency="prefs_key_home_large_icon_enable"
-            android:key="prefs_key_home_large_icon_corner_radius"
-            android:layout="@layout/miuix_preference_widget_seekbar_compat_no_title"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="90"
-            app:minValue="0"
-            app:stepValue="1" />
 
         <SwitchPreference
             android:defaultValue="false"
@@ -51,25 +37,9 @@
             app:minValue="50"
             app:stepValue="1" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_big_icon_corner"
-            android:title="@string/home_title_big_icon_corner" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_disable_hide_file"
-            android:title="@string/home_title_disable_hide_file" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_disable_hide_google"
-            android:title="@string/home_title_disable_hide_google" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_fake_non_default_icon"
-            android:title="@string/home_title_fake_non_default_icon" />
 
         <SwitchPreference
             android:defaultValue="false"
@@ -87,11 +57,6 @@
             android:key="prefs_key_home_other_icon_monet_color"
             android:title="@string/home_other_icon_monet_color" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:dependency="prefs_key_home_other_icon_mono_chrome"
-            android:key="prefs_key_home_other_use_edit_color"
-            android:title="@string/home_other_use_edit_color" />
 
         <ColorPickerPreference
             android:defaultValue="-1"
@@ -99,10 +64,6 @@
             android:key="prefs_key_home_other_your_color_qwq"
             android:title="@string/home_other_your_color" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_notif_color"
-            android:title="@string/home_title_notif_color" />
 
         <ColorPickerPreference
             android:defaultValue="-1"
@@ -113,10 +74,6 @@
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/home_title_icon_animation_title">
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_download_animation"
-            android:title="@string/home_title_download_animation" />
 
         <SeekBarPreferenceCompat
             app:defaultValue="100"
@@ -142,82 +99,6 @@
 
     </PreferenceCategory>
 
-    <PreferenceCategory
-        android:key="prefs_key_home_title_app_blur_hyper"
-        android:title="@string/home_title_app_blur_title">
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_app_blur_enable"
-            android:title="@string/home_title_app_blur_enable" />
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="100"
-            android:dependency="prefs_key_home_title_app_blur_enable"
-            android:key="prefs_key_home_title_app_blur_radius"
-            android:title="@string/home_title_app_blur_radius"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="200"
-            app:showSeekBarValue="true" />
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="50"
-            android:dependency="prefs_key_home_title_app_blur_enable"
-            android:key="prefs_key_home_title_app_dim_alpha"
-            android:title="@string/home_title_app_dim_alpha"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s"
-            app:maxValue="255"
-            app:showSeekBarValue="true" />
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="100"
-            android:dependency="prefs_key_home_title_app_blur_enable"
-            android:key="prefs_key_home_title_wallpaper_blur_radius"
-            android:title="@string/home_title_wallpaper_blur_radius"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="200"
-            app:showSeekBarValue="true" />
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="50"
-            android:dependency="prefs_key_home_title_app_blur_enable"
-            android:key="prefs_key_home_title_wallpaper_dim_alpha"
-            android:title="@string/home_title_wallpaper_dim_alpha"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s"
-            app:maxValue="255"
-            app:showSeekBarValue="true" />
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="100"
-            android:key="prefs_key_home_title_minus_blur_radius"
-            android:title="home_title_minus_blur_radius"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="200"
-            app:showSeekBarValue="true"
-            app:isPreferenceVisible="false"/>
-
-        <SeekBarPreferenceCompat
-            app:defaultValue="50"
-            android:key="prefs_key_home_title_minus_dim_alpha"
-            android:title="home_title_minus_dim_alpha"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s"
-            app:maxValue="255"
-            app:showSeekBarValue="true"
-            app:isPreferenceVisible="false"/>
-
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_title_fix_small_window"
-            android:summary="@string/home_title_fix_small_window_desc"
-            android:title="@string/home_title_fix_small_window"
-            app:isPreferenceVisible="false" />
-
-    </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/home_title_title_title">
         <SwitchPreference
@@ -236,19 +117,7 @@
             android:summary="@string/home_title_title_new_install_more"
             android:title="@string/home_title_title_new_install" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:disableDependentsState="true"
-            android:key="prefs_key_home_drawer_font_hidden"
-            android:summary="@string/home_title_drawer_font_hidden_more"
-            android:title="@string/home_title_drawer_font_hidden" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:dependency="prefs_key_home_drawer_font_hidden"
-            android:key="prefs_key_home_title_title_marquee"
-            android:summary="@string/home_title_title_marquee_desc"
-            android:title="@string/home_title_title_marquee" />
 
         <ColorPickerPreference
             android:defaultValue="-1"

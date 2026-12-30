@@ -33,14 +33,6 @@
     <string name="release_enter_private">释放进入隐私空间</string>
     <!--Pop-up window/miuix part-->
     <string name="miuix_appcompat_action_mode_select_all">全选</string>
-    <string name="miuix_appcompat_cancel_description">取消</string>
-    <string name="miuix_appcompat_confirm_description">确认</string>
-    <string name="miuix_appcompat_select_all_description">全选</string>
-    <string name="miuix_appcompat_deselect_all_description">全不选</string>
-    <string name="miuix_appcompat_delete_description">删除</string>
-    <string name="miuix_appcompat_search_action_mode_cancel">取消</string>
-    <string name="miuix_appcompat_search_input_description">搜索</string>
-    <string name="miuix_appcompat_actionbar_immersion_button_more_description">更多</string>
     <string name="miuix_appcompat_action_mode_inverse">反选</string>
     <!--HyperCeiler Settings/About Page-->
     <string name="tip">提示</string>
@@ -53,16 +45,10 @@
     <string name="start_failed">启动 Activity 失败，请检查是否为 HyperCeiler 授予了 Root/Su 权限</string>
     <string name="pid_failed">目标应用未运行，不需要重启。</string>
     <string name="reboot_failed">重启失败，请检查是否为 HyperCeiler 授予了 Root/Su 权限</string>
-    <string name="experimental_features">实验性功能</string>
     <!--HyperCeiler Tips-->
     <string name="error">异常终止</string>
     <string name="warn">警告</string>
-    <string name="module_app_failed">模块发生致命错误</string>
-    <string name="module_app_copy_desc">长按内容即可复制</string>
-    <string name="module_title_1">基本信息</string>
-    <string name="module_title_2">堆栈信息</string>
     <string name="app_error_desc">HyperCeiler 异常终止，请携带以下信息进行有效反馈。\n长按任意信息即可复制全部。</string>
-    <string name="app_exit">退出</string>
     <string name="safe_mode_desc">%1$s 由于多次崩溃，已进入安全模式，HyperCeiler 对其的功能已停用。\n您可以解除对其的安全模式，或稍后进入 HyperCeiler 处理。</string>
     <string name="safe_mode_history">查看异常记录</string>
     <string name="safe_mode_cancel">解除</string>
@@ -90,7 +76,6 @@
     <string name="notification_title_message_emergency_crash">%s 多次崩溃</string>
     <string name="notification_content_message">点击查看详细信息</string>
     <string name="notification_view">查看</string>
-    <string name="tip_default">Tip: 这里是默认 tip ~ 如果你能看见我，就说明 HyperCeiler 出现了问题，请及时且有效的反馈给开发者。</string>
     <string name="headtip_warn_not_offical_rom">您正在使用的 ROM 来源可能并不是 Xiaomi 官方，部分功能可能会失效，详情请咨询您正在使用 ROM 的提供者。</string>
     <string name="headtip_warn_unsupport_xposed">当前框架 %1$s 的 Xposed API 版本为 %2$d，低于 HyperCeiler 要求的 %3$d，相关模块功能已停止加载。点按查看详情。</string>
     <string name="headtip_warn_framework_service_error">HyperCeiler 无法通过 XposedService 读取当前框架信息，相关模块功能已出于安全原因停止加载。点按查看详情。</string>
@@ -146,8 +131,6 @@
     <string name="help_framework_warning_version_unavailable">无法通过 XposedService 读取当前框架版本信息。</string>
     <string name="debug_mode">调试模式</string>
     <string name="open_debug_mode_tips">该选项仅用于正确处理目标应用的挂载版本，仅供需要时使用。\n对于被调试的目标应用，无法确保功能能正常使用，开启后对于该目标应用出现的任何问题请**不要**反馈给开发者。</string>
-    <string name="debug_mode_running">当前目标作用域正处于调试模式，若无必要开启请前往关闭。\n当前应用版本：%1$s\n选择目标版本：%2$s\n是否成功挂钩：%3$s</string>
-    <string name="debug_mode_switch">调试版本</string>
     <string name="debug_mode_home_version">设置 系统桌面 版本号</string>
     <string name="debug_mode_home_version_desc">过高的版本号仍旧会被拦截，请认真填写</string>
     <!-- LogViewer -->
@@ -157,7 +140,6 @@
     <string name="log_type_app">应用日志</string>
     <string name="log_type_xposed">Xposed 日志</string>
     <string name="log_filter_all">全部</string>
-    <string name="log_tag_other">其他</string>
     <string name="log_menu_clear">清空日志</string>
     <string name="log_menu_filter">筛选日志</string>
     <string name="log_menu_export">导出日志</string>
@@ -166,7 +148,6 @@
     <string name="log_clear_all_message">确定要清空所有日志吗？这会清除应用日志、已同步的 Xposed 日志数据库以及 Crash 日志。Xposed 源日志会在下次应用启动时重新同步。</string>
     <string name="log_clear_success">日志已清空</string>
     <string name="log_clear_failed">清空日志失败</string>
-    <string name="log_clear_in_progress">正在清空日志…</string>
     <string name="log_export_preparing">正在准备导出…</string>
     <string name="log_export_success">日志导出成功</string>
     <string name="log_export_failed">日志导出失败</string>
@@ -181,10 +162,6 @@
     <string name="log_empty_root_required">请授予 Root 权限后重启应用以加载</string>
     <!-- Log detail dialog -->
     <string name="log_detail_title">日志详情</string>
-    <string name="log_detail_time">时间</string>
-    <string name="log_detail_level">级别</string>
-    <string name="log_detail_tag">标签</string>
-    <string name="log_detail_message">具体信息</string>
 
     <!-- Log levels -->
     <string name="log_level_crash" translatable="false">Crash</string>

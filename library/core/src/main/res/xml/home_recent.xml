@@ -45,41 +45,13 @@
             app:showSeekBarValue="true" />
     </PreferenceCategory>
     <PreferenceCategory>
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_recent_blur"
-            android:title="@string/home_recent_blur" />
 
         <SwitchPreference
             android:defaultValue="false"
             android:key="prefs_key_home_recent_show_launch"
             android:title="@string/home_recent_show_launch" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_home_recent_show_launch"
-            android:key="prefs_key_home_recent_show_launch_size"
-            android:title="@string/home_recent_show_launch_size"
-            app:defaultValue="95"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%.2f f"
-            app:maxValue="100"
-            app:minValue="20"
-            app:dividerValue="100"
-            app:showSeekBarValue="true"
-            app:stepValue="1" />
 
-        <SeekBarPreferenceCompat
-            android:dependency="prefs_key_home_recent_show_launch"
-            android:key="prefs_key_home_recent_show_launch_alpha"
-            android:title="@string/home_recent_show_launch_alpha"
-            app:defaultValue="100"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%.2f f"
-            app:maxValue="100"
-            app:minValue="0"
-            app:dividerValue="100"
-            app:showSeekBarValue="true"
-            app:stepValue="1" />
 
         <SwitchPreference
             android:defaultValue="false"
@@ -87,10 +59,6 @@
             android:summary="@string/home_recent_show_memory_info_sum"
             android:title="@string/home_recent_show_memory_info" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_recent_show_real_memory"
-            android:title="@string/home_recent_show_real_memory" />
 
         <SwitchPreference
             android:defaultValue="false"

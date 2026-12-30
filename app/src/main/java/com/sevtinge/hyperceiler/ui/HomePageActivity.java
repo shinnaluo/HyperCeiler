@@ -346,15 +346,6 @@ public class HomePageActivity extends AppCompatActivity
         }
         return false;
     }
-
-    public class ViewPagerChangeListener extends ViewPager2.OnPageChangeCallback {
-        @Override
-        public void onPageSelected(int position) {
-            super.onPageSelected(position);
-            mSwitchManager.setSelectedPosition(position, true);
-        }
-    }
-
     @Override
     protected void onResume() {
         super.onResume();

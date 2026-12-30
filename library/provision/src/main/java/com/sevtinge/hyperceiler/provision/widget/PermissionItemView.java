@@ -80,13 +80,4 @@ public class PermissionItemView extends FrameLayout implements Checkable {
     public void toggle() {
 
     }
-
-    public interface OnSelectedListener {
-        /**
-         * Called when a view has been selected.
-         *
-         * @param selected The view that was selected.
-         */
-        void onSelected(boolean selected);
-    }
 }

@@ -21,40 +21,15 @@
     app:myLocation="@string/home_widget"
     app:quick_restart="com.miui.home">
     <PreferenceCategory>
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_widget_all_widget_animation"
-            android:title="@string/home_widget_all_widget_animation" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_widget_show_miui_widget"
-            android:summary="@string/home_widget_show_miui_widget_desc"
-            android:title="@string/home_widget_show_miui_widget" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_widget_widget_blur_opt"
-            android:title="@string/home_widget_widget_blur_opt" />
 
-        <SwitchPreference
-            android:defaultValue="false"
-            android:key="prefs_key_home_widget_resizable"
-            android:title="@string/home_widget_resizable" />
 
         <SwitchPreference
             android:defaultValue="false"
             android:key="prefs_key_home_widget_allow_moved_to_minus_one_screen"
             android:title="@string/home_widget_allow_moved_to_minus_one_screen" />
 
-        <SeekBarPreferenceCompat
-            app:defaultValue="0"
-            android:key="prefs_key_home_widget_corner_radius"
-            android:title="@string/home_widget_corner_radius"
-            app:defaultValueTitle="@string/array_default"
-            app:format="%s dp"
-            app:maxValue="30"
-            app:stepValue="1" />
 
     </PreferenceCategory>
 
