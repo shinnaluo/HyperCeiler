@@ -57,6 +57,11 @@ object LoggerHealthChecker {
 
     private const val LOGCAT_READ_DELAY_MS = 150L
     private const val MAX_RETRIES = 3
+
+    // 检查项标签：同一字面量只保留一处，便于统一判断
+    private const val TAG_OK = "OK"
+    private const val TAG_NO_FILE = "NO_FILE"
+    private const val TAG_NO_ROOT = "NO_ROOT"
     private val PAGE_MARKER_REGEX = Regex("^----part \\d+ start----$")
     private val LSPD_ENTRY_REGEX = Regex(
         "^\\[\\s*\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?:\\s|\\])"
@@ -77,21 +82,28 @@ object LoggerHealthChecker {
         score += logcatResult.score
         diag.add("logcat=${logcatResult.tag}")
 
+        var lspdDumpResult = CheckResult(0, TAG_NO_ROOT)
+        var lspdHeaderResult = CheckResult(0, TAG_NO_ROOT)
         if (hasRoot) {
-            val lspdDumpResult = checkLspdDumpFiles()
+            lspdDumpResult = checkLspdDumpFiles()
             score += lspdDumpResult.score
             diag.add("lspd_dump=${lspdDumpResult.tag}")
 
-            val lspdHeaderResult = checkLspdPageHeaders()
+            lspdHeaderResult = checkLspdPageHeaders()
             score += lspdHeaderResult.score
             diag.add("lspd_page=${lspdHeaderResult.tag}")
         } else {
-            diag.add("lspd_dump=NO_ROOT")
-            diag.add("lspd_page=NO_ROOT")
+            diag.add("lspd_dump=$TAG_NO_ROOT")
+            diag.add("lspd_page=$TAG_NO_ROOT")
         }
 
-        if (!hasRoot && "OK" == logcatResult.tag) {
+        // LSPosed 转储文件缺失（文件日志没开、还没落盘、或没有 root）并不代表日志服务坏了：
+        // 只要 logcat 管道可用就算可用，避免误报 UNHEALTHY 进而限制功能。
+        val lspdFilesUnavailable = !hasRoot ||
+            (TAG_NO_FILE == lspdDumpResult.tag && TAG_NO_FILE == lspdHeaderResult.tag)
+        if (TAG_OK == logcatResult.tag && lspdFilesUnavailable) {
             score = score.coerceAtLeast(ALIVE_THRESHOLD)
+            diag.add("floor=LOGCAT_ONLY")
         }
 
         confidence = score.coerceIn(0, 100)
@@ -141,7 +153,7 @@ object LoggerHealthChecker {
             try {
                 Thread.sleep(LOGCAT_READ_DELAY_MS * (attempt + 1))
                 if (readLogcatForToken(token)) {
-                    return CheckResult(WEIGHT_LOGCAT, "OK")
+                    return CheckResult(WEIGHT_LOGCAT, TAG_OK)
                 }
             } catch (_: InterruptedException) {
                 Thread.currentThread().interrupt()
@@ -171,22 +183,22 @@ object LoggerHealthChecker {
         val dumpFiles = findCurrentLspdLogCandidates()
 
         if (dumpFiles.isEmpty()) {
-            return CheckResult(0, "NO_FILE")
+            return CheckResult(0, TAG_NO_FILE)
         }
         if (dumpFiles.all { it.length() < MIN_DUMP_FILE_SIZE_BYTES }) {
             return CheckResult(WEIGHT_LSPD_DUMP / 4, "TOO_SMALL")
         }
-        return CheckResult(WEIGHT_LSPD_DUMP, "OK")
+        return CheckResult(WEIGHT_LSPD_DUMP, TAG_OK)
     }
 
     private fun checkLspdPageHeaders(): CheckResult {
         val dumpFiles = findCurrentLspdLogCandidates()
         if (dumpFiles.isEmpty()) {
-            return CheckResult(0, "NO_FILE")
+            return CheckResult(0, TAG_NO_FILE)
         }
         val invalidFile = dumpFiles.firstOrNull { !hasValidLogHeader(it) }
         return if (invalidFile == null) {
-            CheckResult(WEIGHT_LSPD_PAGE_HEADER, "OK")
+            CheckResult(WEIGHT_LSPD_PAGE_HEADER, TAG_OK)
         } else {
             CheckResult(WEIGHT_LSPD_PAGE_HEADER / 2, "BAD_HEADER")
         }
