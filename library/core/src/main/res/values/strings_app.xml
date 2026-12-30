@@ -2244,4 +2244,12 @@
     <string name="system_ui_status_bar_hide_garmin_icon">隐藏 Garmin 通知图标</string>
     <string name="system_ui_status_bar_hide_lsposed_icon">隐藏 LSPosed 状态图标</string>
     <string name="system_ui_status_bar_hide_persistent_icon_desc">适用于 Android 17 状态栏，保留通知和后台服务。重启系统界面后生效。</string>
+    <string name="system_framework_wallpaper_dim">深色模式调暗壁纸</string>
+    <string name="system_framework_wallpaper_dim_desc">Android 17 移除了原设置入口，这里直接向系统壁纸服务申请调暗量并回读校验。0% 表示撤销调暗。</string>
+    <string name="system_framework_wallpaper_dim_amount">调暗强度（%）</string>
+    <string name="system_framework_wallpaper_dim_apply">应用到壁纸</string>
+    <string name="system_framework_wallpaper_dim_apply_desc">立即写入一次调暗量，不支持的系统会提示且不会改变现状。</string>
+    <string name="system_framework_wallpaper_dim_ok">已应用，当前壁纸调暗量 %1$s</string>
+    <string name="system_framework_wallpaper_dim_fail">应用失败，当前仍为 %1$s</string>
+    <string name="system_framework_wallpaper_dim_unsupported">当前系统不支持壁纸调暗接口，未做任何修改</string>
 </resources>

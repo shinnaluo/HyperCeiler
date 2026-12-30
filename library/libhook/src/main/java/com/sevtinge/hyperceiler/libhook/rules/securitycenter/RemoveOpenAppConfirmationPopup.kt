@@ -69,6 +69,10 @@ class RemoveOpenAppConfirmationPopup : BaseHook() {
             .createHook {
                 after {
                     val text = it.args.firstOrNull() as? CharSequence ?: return@after
+                    // setText 是全进程最热的入口之一：先用已缓存文案做零分配的快速排除，
+                    // 长度不一致就直接返回，避免每次取 context/resources/locale。
+                    val cached = cachedAcceptText
+                    if (cached != null && cached.length != text.length) return@after
                     val textView = it.thisObject as TextView
                     val acceptText = getAcceptText(textView) ?: return@after
                     if (text.length == acceptText.length && text.contentEquals(acceptText)) {

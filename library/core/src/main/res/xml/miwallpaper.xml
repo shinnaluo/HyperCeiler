@@ -29,4 +29,21 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/system_framework_wallpaper_dim">
+        <com.sevtinge.hyperceiler.prefs.SeekBarPreferenceNoTitle
+            android:defaultValue="25"
+            android:key="prefs_key_system_framework_wallpaper_dim_amount"
+            android:layout="@layout/miuix_preference_widget_seekbar_compat_no_title"
+            android:summary="@string/system_framework_wallpaper_dim_desc"
+            android:title="@string/system_framework_wallpaper_dim_amount"
+            app:defaultValueTitle="@string/array_default"
+            app:format="%s"
+            app:maxValue="100"
+            app:showSeekBarValue="true" />
+
+        <com.sevtinge.hyperceiler.prefs.WallpaperDimPreference
+            android:title="@string/system_framework_wallpaper_dim_apply"
+            android:summary="@string/system_framework_wallpaper_dim_apply_desc" />
+    </PreferenceCategory>
+
 </PreferenceScreen>
