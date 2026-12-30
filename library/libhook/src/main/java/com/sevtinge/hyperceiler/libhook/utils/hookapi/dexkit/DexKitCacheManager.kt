@@ -154,7 +154,7 @@ internal object DexKitCacheManager {
             // 也分不清是 0 个候选还是多个候选（设备日志 OS4.0.4.0：FuckMiuiUpload、
             // powerkeeper/CustomRefreshRate 都是这一条）。改为在查询处就地失败，
             // 同时对 null 结果写入负缓存，避免每次进程冷启动都重新加载 libdexkit.so 全量扫描 APK。
-            val baseData: BaseData = try {
+            val baseData: BaseData? = try {
                 val found = iDexKit.dexkit(rawBridge)
                 if (found == null) {
                     cache?.putString(key, NOT_FOUND_SENTINEL)
@@ -167,7 +167,10 @@ internal object DexKitCacheManager {
             } catch (e: ReflectiveOperationException) {
                 throw RuntimeException(e)
             }
-            result = resolveAndCache(baseData, key, classLoader)
+            // 可选查询在缺少该特性的 ROM 上合法落空：不缓存，交给 requiredMember 自己判定
+            if (baseData != null) {
+                result = resolveAndCache(baseData, key, classLoader)
+            }
         }
 
         return result as T

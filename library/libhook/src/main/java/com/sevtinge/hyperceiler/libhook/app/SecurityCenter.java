@@ -71,6 +71,9 @@ import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.LockOneHundre
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.NoLowBatteryWarning;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.RemoveSIMLockSuccessDialog;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.SimplifyMainFragment;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.DisableSecurityAds;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.DisableSecurityTelemetry;
+import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.SkipHomeScan;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.other.SkipCountDownLimit;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.AddSideBarExpandReceiver;
 import com.sevtinge.hyperceiler.libhook.rules.securitycenter.sidebar.BlurSecurity;
@@ -104,6 +107,10 @@ public class SecurityCenter extends BaseLoad {
         // 隐私保护与其他（非 DexKit）
         initHook(new AppLockPinScramble(), PrefsBridge.getBoolean("security_center_applock_pin_scramble"));
         initHook(SimplifyMainFragment.INSTANCE, PrefsBridge.getBoolean("security_center_simplify_home"));
+        initHook(new DisableSecurityAds(), PrefsBridge.getBoolean("security_center_disable_ads"));
+        initHook(new DisableSecurityTelemetry(), PrefsBridge.getBoolean("security_center_disable_telemetry"));
+        initHook(new SkipHomeScan(), PrefsBridge.getBoolean("security_center_skip_home_scan")
+            && PrefsBridge.getBoolean("security_center_score"));
         initHook(NoLowBatteryWarning.INSTANCE, PrefsBridge.getBoolean("security_center_remove_low_battery_reminder"));
         initHook(RemoveSIMLockSuccessDialog.INSTANCE, PrefsBridge.getBoolean("security_center_remove_simlock_success_dialog"));
         initHook(new DisableNetworkAssistantOfflineInfoManager(), PrefsBridge.getBoolean("security_center_disable_offline_info_manager"));
