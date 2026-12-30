@@ -69,7 +69,6 @@ public class SunlightModeTile extends TileUtils {
     // 附加字段键
     private static final String FIELD_BROADCAST_RECEIVER = "sunlight_broadcast_receiver";
     private static final String FIELD_CONTENT_OBSERVER = "sunlight_content_observer";
-    private static final String FIELD_TILE_INSTANCE = "sunlight_tile_instance";
 
     // ==================== 运行模式枚举 ====================
 

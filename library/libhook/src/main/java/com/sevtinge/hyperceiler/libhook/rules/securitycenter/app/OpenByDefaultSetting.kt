@@ -123,22 +123,6 @@ class OpenByDefaultSetting : BaseHook() {
         }
     }
 
-    /*private val idAmDetailDefault by lazy {
-        appContext.resources.getIdentifier("am_detail_default", "id", lpparam.packageName)
-    }
-    private val idAmDetailDefaultTitle by lazy {
-        appContext.resources.getIdentifier("am_detail_default_title", "id", lpparam.packageName)
-    }
-    private val drawableAmCardBgSelector by lazy {
-        appContext.resources.getIdentifier("am_card_bg_selector", "drawable", lpparam.packageName)
-    }
-    private val dimenAmDetailsItemHeight by lazy {
-        appContext.resources.getIdentifier("am_details_item_height", "dimen", lpparam.packageName)
-    }
-    private val dimenAmMainPageMarginSe by lazy {
-        appContext.resources.getIdentifier("am_main_page_margin_se", "dimen", lpparam.packageName)
-    }*/
-
     override fun init() {
         val appDetailsView = appDetailsViewClass
 

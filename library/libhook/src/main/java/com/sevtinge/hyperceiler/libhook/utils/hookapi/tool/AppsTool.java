@@ -34,7 +34,6 @@ import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Shader;
 import android.net.Uri;
-import android.os.FileObserver;
 import android.os.UserHandle;
 import android.util.LruCache;
 import android.util.TypedValue;
@@ -56,8 +55,6 @@ import com.sevtinge.hyperceiler.libhook.utils.hookapi.blur.MiBlurUtils;
 
 import java.util.ArrayList;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 
 import com.sevtinge.hyperceiler.libhook.base.ModuleResourceRetirement;
 
@@ -84,8 +81,6 @@ public class AppsTool {
     @SuppressLint("StaticFieldLeak")
     public static TextView mPct = null;
 
-    private static final FileObserver sFileObserver = null;
-    private static final Executor sPermissionExecutor = Executors.newSingleThreadExecutor();
     private static final ConcurrentHashMap<String, PackageInfo> sPackageInfoCache = new ConcurrentHashMap<>();
 
     public static synchronized Context getProtectedContext(Context context) {
