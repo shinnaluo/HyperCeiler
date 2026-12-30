@@ -45,7 +45,8 @@ public final class HomeOS4AdaptationGate {
         "prefs_key_home_other_all_hide_app_activity",
         "prefs_key_home_other_shortcut_remove_restrictions", "prefs_key_home_other_allow_share_apk", "prefs_key_home_other_tasks_shortcut_menu", "prefs_key_home_other_freeform_shortcut_menu",
         "prefs_key_home_other_disable_prestart", "prefs_key_home_other_infinite_scroll", "prefs_key_home_title_hide_report_text",
-        "prefs_key_home_other_icon_pack_probe", "prefs_key_home_other_icon_pack_clear");
+        "prefs_key_home_other_icon_pack_probe", "prefs_key_home_other_icon_pack_clear",
+        "prefs_key_home_other_icon_pack_export");
 
     // Keep the UI in sync with the verified OS4 native workspace/quick-switch paths.
     private static final Set<String> ADAPTED_GESTURE_KEYS = Set.of(

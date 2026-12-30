@@ -34,6 +34,7 @@ import androidx.preference.SwitchPreference;
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;
 import com.sevtinge.hyperceiler.utils.IconPackInspector;
+import com.sevtinge.hyperceiler.utils.IconPackMtzExporter;
 import com.sevtinge.hyperceiler.utils.IconPackStore;
 
 import java.io.File;
@@ -107,7 +108,39 @@ public class HomeOtherSettings extends DashboardFragment {
                 return true;
             });
         }
+        Preference export = findPreference("prefs_key_home_other_icon_pack_export");
+        if (export != null) {
+            export.setOnPreferenceClickListener(preference -> {
+                exportIconPack();
+                return true;
+            });
+        }
         HomeOS4AdaptationGate.apply(getPreferenceScreen(), getPreferenceScreenResId());
+    }
+
+    private void exportIconPack() {
+        Context context = getContext();
+        if (context == null) return;
+        final Context appContext = context.getApplicationContext();
+        new Thread(() -> {
+            CharSequence message;
+            try {
+                IconPackMtzExporter.Result result = IconPackMtzExporter.exportNewest(appContext);
+                message = result == null
+                    ? appContext.getString(R.string.home_other_icon_pack_export_none)
+                    : appContext.getString(R.string.home_other_icon_pack_export_done,
+                        result.displayName, result.icons);
+            } catch (Throwable error) {
+                message = appContext.getString(R.string.home_other_icon_pack_export_failed,
+                    String.valueOf(error));
+            }
+            final CharSequence text = message;
+            if (getActivity() == null) return;
+            getActivity().runOnUiThread(() -> {
+                Context current = getContext();
+                if (current != null) Toast.makeText(current, text, Toast.LENGTH_LONG).show();
+            });
+        }, "iconpack-export").start();
     }
 
     private void refreshIconPackSummary(Context context) {

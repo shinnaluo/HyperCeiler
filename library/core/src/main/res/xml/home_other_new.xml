@@ -147,6 +147,11 @@
             android:key="prefs_key_home_other_icon_pack_clear"
             android:summary="@string/home_other_icon_pack_clear_desc"
             android:title="@string/home_other_icon_pack_clear" />
+
+        <Preference
+            android:key="prefs_key_home_other_icon_pack_export"
+            android:summary="@string/home_other_icon_pack_export_desc"
+            android:title="@string/home_other_icon_pack_export" />
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -1053,6 +1053,11 @@
 <string name="home_other_icon_pack_clear">清除已导入图标包</string>
 <string name="home_other_icon_pack_clear_desc">删除本机保存的图标包数据</string>
 <string name="home_other_icon_pack_cleared">已清除已导入的图标包</string>
+<string name="home_other_icon_pack_export">导出为 MTZ（供主题导入）</string>
+<string name="home_other_icon_pack_export_desc">把已导入的图标包导出到「下载/HyperCeiler」，再用主题 App 的本地导入应用</string>
+<string name="home_other_icon_pack_export_done">已导出 %1$s（%2$d 个图标），位置：下载/HyperCeiler</string>
+<string name="home_other_icon_pack_export_none">没有可导出的图标包，请先导入</string>
+<string name="home_other_icon_pack_export_failed">导出失败：%1$s</string>
     <string name="home_other_always_blur_launcher_wallpaper">始终模糊桌面壁纸</string>
     <string name="home_other_icon_mono_chrome">图标背景色</string>
     <string name="home_other_icon_monet_color">使用 Monet 取色</string>
