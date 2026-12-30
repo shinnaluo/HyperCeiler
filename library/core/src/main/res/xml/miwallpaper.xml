@@ -30,6 +30,12 @@
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/system_framework_wallpaper_dim">
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="prefs_key_system_framework_wallpaper_dim_follow_dark"
+            android:summary="@string/system_framework_wallpaper_dim_follow_dark_desc"
+            android:title="@string/system_framework_wallpaper_dim_follow_dark" />
+
         <com.sevtinge.hyperceiler.prefs.SeekBarPreferenceNoTitle
             android:defaultValue="25"
             android:key="prefs_key_system_framework_wallpaper_dim_amount"

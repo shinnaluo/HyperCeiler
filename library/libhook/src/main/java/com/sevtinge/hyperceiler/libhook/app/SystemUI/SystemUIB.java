@@ -80,6 +80,7 @@ import com.sevtinge.hyperceiler.libhook.rules.systemui.other.RemoveMiuiMultiWinS
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.SplashBackgroundDimming;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.UiLockApp;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.other.UnlockClipboard;
+import com.sevtinge.hyperceiler.libhook.rules.systemui.other.WallpaperDimFollowDark;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.NewPluginHelperKt;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.plugin.systemui.QSColor;
 import com.sevtinge.hyperceiler.libhook.rules.systemui.statusbar.DoubleTapToSleep;
@@ -280,6 +281,9 @@ public class SystemUIB extends BaseLoad {
 
         // 启动遮罩夜间调暗
         initHook(SplashBackgroundDimming.INSTANCE, PrefsBridge.getBoolean("system_ui_splash_background_dimming"));
+
+        // 壁纸调暗跟随深色模式
+        initHook(WallpaperDimFollowDark.INSTANCE, PrefsBridge.getBoolean("system_framework_wallpaper_dim_follow_dark"));
     }
 
     private void isPadLoaded() {
