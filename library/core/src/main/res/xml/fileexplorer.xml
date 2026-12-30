@@ -36,6 +36,12 @@
             android:key="prefs_key_file_explorer_is_single_line"
             android:title="@string/file_explorer_is_single_line" />
 
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="prefs_key_file_explorer_restore_last_page"
+            android:title="@string/file_explorer_restore_last_page"
+            android:summary="@string/file_explorer_restore_last_page_desc" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>
