@@ -69,6 +69,7 @@
 
     <permission android:name="hyperceiler.permission.READ_SETTINGS" android:protectionLevel="normal" />
     <permission android:name="hyperceiler.permission.WRITE_SETTINGS" android:protectionLevel="signature" />
+    <permission android:name="hyperceiler.permission.READ_ICONS" android:protectionLevel="normal" />
 
     <uses-permission android:name="hyperceiler.permission.READ_SETTINGS" />
     <uses-permission android:name="hyperceiler.permission.WRITE_SETTINGS" />
@@ -231,6 +232,13 @@
             android:exported="true"
             android:readPermission="hyperceiler.permission.READ_SETTINGS"
             android:writePermission="hyperceiler.permission.WRITE_SETTINGS" />
+
+        <provider
+            android:name=".provider.IconPackProvider"
+            android:authorities="hyperceiler.provider.iconpack"
+            android:exported="true"
+            android:readPermission="hyperceiler.permission.READ_ICONS" />
+
     </application>
 
 </manifest>

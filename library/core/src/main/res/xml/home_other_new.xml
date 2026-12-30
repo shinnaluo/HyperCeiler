@@ -140,8 +140,13 @@
     <PreferenceCategory android:title="@string/home_other_icon_pack_probe">
         <Preference
             android:key="prefs_key_home_other_icon_pack_probe"
-            android:summary="@string/home_other_icon_pack_probe_desc"
+            android:summary="@string/home_other_icon_pack_none"
             android:title="@string/home_other_icon_pack_probe" />
+
+        <Preference
+            android:key="prefs_key_home_other_icon_pack_clear"
+            android:summary="@string/home_other_icon_pack_clear_desc"
+            android:title="@string/home_other_icon_pack_clear" />
     </PreferenceCategory>
 
 </PreferenceScreen>

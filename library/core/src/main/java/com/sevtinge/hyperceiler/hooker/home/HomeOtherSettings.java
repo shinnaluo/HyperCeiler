@@ -34,6 +34,7 @@ import androidx.preference.SwitchPreference;
 import com.sevtinge.hyperceiler.core.R;
 import com.sevtinge.hyperceiler.dashboard.DashboardFragment;
 import com.sevtinge.hyperceiler.utils.IconPackInspector;
+import com.sevtinge.hyperceiler.utils.IconPackStore;
 
 import java.io.File;
 import java.io.InputStream;
@@ -91,8 +92,33 @@ public class HomeOtherSettings extends DashboardFragment {
                 mIconPackLauncher.launch(new String[] {"*/*"});
                 return true;
             });
+            refreshIconPackSummary(getContext());
+        }
+        Preference clear = findPreference("prefs_key_home_other_icon_pack_clear");
+        if (clear != null) {
+            clear.setOnPreferenceClickListener(preference -> {
+                IconPackStore.Pack newest = IconPackStore.newest(getContext());
+                boolean removed = newest != null && IconPackStore.delete(getContext(), newest.id);
+                if (removed && getContext() != null) {
+                    Toast.makeText(getContext(), R.string.home_other_icon_pack_cleared,
+                        Toast.LENGTH_SHORT).show();
+                }
+                refreshIconPackSummary(getContext());
+                return true;
+            });
         }
         HomeOS4AdaptationGate.apply(getPreferenceScreen(), getPreferenceScreenResId());
+    }
+
+    private void refreshIconPackSummary(Context context) {
+        if (mIconPackProbe == null || context == null) return;
+        IconPackStore.Pack newest = IconPackStore.newest(context);
+        if (newest == null) {
+            mIconPackProbe.setSummary(R.string.home_other_icon_pack_none);
+            return;
+        }
+        mIconPackProbe.setSummary(getString(R.string.home_other_icon_pack_imported,
+            newest.apps, newest.icons, newest.missing));
     }
 
     private void inspectIconPack(Uri uri) {
@@ -102,12 +128,22 @@ public class HomeOtherSettings extends DashboardFragment {
         final Context appContext = context.getApplicationContext();
         new Thread(() -> {
             IconPackInspector.Report report;
+            IconPackStore.Pack pack = null;
+            File staged = new File(appContext.getCacheDir(), "iconpack_import.apk");
             try (InputStream in = appContext.getContentResolver().openInputStream(uri)) {
-                report = in == null
-                    ? IconPackInspector.failure("无法读取所选文件")
-                    : IconPackInspector.inspect(in);
+                if (in == null) {
+                    report = IconPackInspector.failure("无法读取所选文件");
+                } else {
+                    copyTo(in, staged);
+                    report = IconPackInspector.inspect(staged);
+                    if (report.succeeded()) {
+                        pack = IconPackStore.importPack(appContext, staged, String.valueOf(uri));
+                    }
+                }
             } catch (Throwable error) {
                 report = IconPackInspector.failure(String.valueOf(error));
+            } finally {
+                if (staged.exists() && !staged.delete()) staged.deleteOnExit();
             }
             File target = new File(appContext.getExternalFilesDir(null), "iconpack_report.txt");
             String path = target.getAbsolutePath();
@@ -117,25 +153,36 @@ public class HomeOtherSettings extends DashboardFragment {
                 path = String.valueOf(error);
             }
             final IconPackInspector.Report result = report;
+            final IconPackStore.Pack imported = pack;
             final String reportPath = path;
             if (getActivity() == null) return;
-            getActivity().runOnUiThread(() -> publishIconPackResult(result, reportPath));
-        }, "iconpack-inspect").start();
+            getActivity().runOnUiThread(() -> publishIconPackResult(result, imported, reportPath));
+        }, "iconpack-import").start();
     }
 
-    private void publishIconPackResult(IconPackInspector.Report report, String reportPath) {
+    private static void copyTo(InputStream in, File target) throws java.io.IOException {
+        try (java.io.OutputStream out = new java.io.FileOutputStream(target)) {
+            byte[] buffer = new byte[32 * 1024];
+            int read;
+            while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+        }
+    }
+
+    private void publishIconPackResult(IconPackInspector.Report report, IconPackStore.Pack pack,
+                                       String reportPath) {
         Context context = getContext();
         if (context == null) return;
         CharSequence summary;
-        if (report.succeeded()) {
+        if (!report.succeeded()) {
+            summary = context.getString(R.string.home_other_icon_pack_probe_fail, report.error);
+        } else if (pack == null) {
             summary = context.getString(R.string.home_other_icon_pack_probe_ok,
                 report.mapping.size(), report.matchedCount, report.missingCount);
         } else {
-            summary = context.getString(R.string.home_other_icon_pack_probe_fail, report.error);
+            summary = context.getString(R.string.home_other_icon_pack_imported,
+                pack.apps, pack.icons, pack.missing) + "\n" + reportPath;
         }
-        if (mIconPackProbe != null) {
-            mIconPackProbe.setSummary(summary + "\n" + reportPath);
-        }
+        if (mIconPackProbe != null) mIconPackProbe.setSummary(summary);
         Toast.makeText(context, report.describe() + "\n\n" + reportPath,
             Toast.LENGTH_LONG).show();
     }
